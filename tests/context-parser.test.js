@@ -1,0 +1,1 @@
+test('extracts entities correctly', () => { /* ... */ });
