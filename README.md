@@ -114,5 +114,5 @@ Check out the **[Usage & Architecture Documentation](docs/USAGE.md)**.
 ---
 
 <div align="center">
-  <sub>Built with ❤️ for the AI Engineering Community</sub>
+  <sub>Hidup Jokoweee</sub>
 </div>
