@@ -1,6 +1,9 @@
 <div align="center">
-  <h1>🌌 evid-skill</h1>
-  <p><b>The Ultimate Auto-Skill Orchestrator for Google Antigravity</b></p>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0984e3&height=150&section=header&text=evid-skill&fontSize=70&fontAlignY=35&fontColor=ffffff&animation=twinkling" width="100%" />
+
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=22&pause=1000&color=74B9FF&center=true&vCenter=true&width=600&lines=Zero-Shot+Skill+Orchestration;Automated+Context-Aware+Execution;Over+1%2C489%2B+Skills+Supported;Powered+by+Antigravity" alt="Typing SVG" />
+  </a>
   
   <p>
     <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status" />
