@@ -48,6 +48,28 @@ graph LR
 
 ---
 
+## 🏗️ Enterprise Architecture
+
+evid-skill is built as a complete plugin ecosystem, providing extreme extensibility:
+
+```text
+├── .antigravity-plugin/  # Plugin definitions
+├── .antigravity/         # Core Antigravity overrides
+├── agents/               # Autonomous agents (e.g., orchestrator-agent)
+├── commands/             # Slash command definitions
+├── contexts/             # Memory persistence and context hooks
+├── examples/             # Real-world chaining scenarios
+├── hooks/                # Pre/Post execution lifecycle hooks
+├── mcp-configs/          # Model Context Protocol integrations
+├── plugins/              # Sub-plugin architecture
+├── rules/                # Orchestration heuristics and rulesets
+├── scripts/              # Cross-platform setup scripts
+├── skills/               # The core skill definitions
+└── tests/                # Unit and integration test suites
+```
+
+---
+
 ## 🚀 Installation
 
 Install globally to make `evid-skill` your default orchestrator across all workspaces.
