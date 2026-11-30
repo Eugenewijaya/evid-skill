@@ -1,0 +1,20 @@
+{
+  "_comment": "Video, Animation & Motion Graphics MCP Profile (100% Free / Local)",
+  "mcpServers": {
+    "ffmpeg-skill": {
+      "command": "npx",
+      "args": ["-y", "ffmpeg-skill", "mcp"],
+      "description": "41+ local FFmpeg tools (cut, captions, silence removal, loudness, platform checks)"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "description": "Visual keyframe & browser animation capture"
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "description": "Live docs for Remotion, Three.js, Manim, GSAP & R3F"
+    }
+  }
+}

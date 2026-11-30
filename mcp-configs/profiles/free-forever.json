@@ -1,0 +1,50 @@
+{
+  "_comment": "100% FREE Forever MCP Profile — zero API keys, zero paid SaaS subscriptions, zero auto-billed cloud resources. Skips Firecrawl, Exa, Apify, Sentry, and paid GKE/Cloud SQL servers.",
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "description": "Free live library documentation MCP (upstash/context7)"
+    },
+    "serena": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server"],
+      "description": "Free local LSP semantic code editor MCP (oraios/serena)"
+    },
+    "codegraph": {
+      "command": "npx",
+      "args": ["-y", "@colbymchenry/codegraph"],
+      "description": "Free 100% local AST code knowledge graph MCP (colbymchenry/codegraph)"
+    },
+    "context-mode": {
+      "command": "npx",
+      "args": ["-y", "context-mode"],
+      "description": "Free 100% local SQLite FTS5 context-compression MCP (mksglu/context-mode)"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "description": "Free local structured reasoning MCP (modelcontextprotocol/servers)"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "description": "Free local Chrome DevTools Protocol debugging MCP (ChromeDevTools/chrome-devtools-mcp)"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "description": "Free local Playwright browser automation & scraping MCP (microsoft/playwright-mcp)"
+    },
+    "next-devtools": {
+      "command": "npx",
+      "args": ["-y", "next-devtools-mcp@latest"],
+      "description": "Free local Next.js live error & route diagnostics MCP (vercel/next-devtools-mcp)"
+    },
+    "semgrep": {
+      "command": "uvx",
+      "args": ["semgrep-mcp"],
+      "description": "Free OSS SAST security scanning MCP (semgrep/mcp)"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Web & 3D Design Inspiration Directory",
+  "source": "Curated from @viktoroddy & Design Engineering community",
+  "note": "Use public browsing for layout, typography, and scroll-3D structure inspiration. Paid prompt packs are optional and skipped under Rp 0 policy.",
+  "directories": [
+    {
+      "name": "MotionSites",
+      "url": "https://motionsites.ai",
+      "focus": "3D & scroll-driven website layout & interaction patterns",
+      "tier": "Freemium (browsing inspiration free; prompt packs paid)"
+    },
+    {
+      "name": "MotionSites Studio",
+      "url": "https://studio.motionsites.ai",
+      "focus": "Browser-based 3D/scroll site visual builder",
+      "tier": "Freemium"
+    },
+    {
+      "name": "Godly",
+      "url": "https://godly.website",
+      "focus": "Award-level interactive & motion web design gallery",
+      "tier": "Free to browse"
+    },
+    {
+      "name": "Land-book",
+      "url": "https://land-book.com",
+      "focus": "Landing page gallery sorted by industry, style & typography",
+      "tier": "Free basic tier"
+    },
+    {
+      "name": "Font In Logo",
+      "url": "https://fontinlogo.com",
+      "focus": "Verified typefaces behind famous world brands & logos",
+      "tier": "Free to browse"
+    }
+  ]
+}

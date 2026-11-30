@@ -1,121 +1,90 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0984e3&height=150&section=header&text=evid-skill&fontSize=70&fontAlignY=35&fontColor=ffffff&animation=twinkling" width="100%" />
+# evid-skill v2.0.0 — Super-Master Antigravity Skill, Tools & MCP Suite
 
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=22&pause=1000&color=74B9FF&center=true&vCenter=true&width=600&lines=Zero-Shot+Skill+Orchestration;Automated+Context-Aware+Execution;Over+1%2C489%2B+Skills+Supported;Powered+by+Antigravity" alt="Typing SVG" />
-  </a>
-  
-  <p>
-    <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status" />
-    <img src="https://img.shields.io/badge/Ecosystem-Antigravity-blue?style=for-the-badge&logo=google" alt="Antigravity" />
-    <img src="https://img.shields.io/badge/Skills_Supported-1489%2B-orange?style=for-the-badge" alt="Skills" />
-    <img src="https://img.shields.io/badge/License-MIT-purple?style=for-the-badge" alt="License" />
-  </p>
-</div>
+> **One command to turn any machine running Google Antigravity (or Claude Code / Cursor / Codex) into a zero-slop, 100% free (Rp 0) Super-Master engineering, UI design, security, 3D/animation, and video production powerhouse.**
 
-<br/>
-
-> **evid-skill** transforms how you interact with your AI assistant. Stop guessing which skill to use. Just declare your goal, and let the orchestrator dynamically chain the perfect skills to execute your vision.
+[![Repositories](https://img.shields.io/badge/Verified_Repos-103+-0984e3?style=for-the-badge)](catalog/repos-master.json)
+[![Bundled Skills](https://img.shields.io/badge/Bundled_Skills-22-00b894?style=for-the-badge)](skills/)
+[![Cost Policy](https://img.shields.io/badge/Default_Cost-Rp_0_(100%25_Free)-6c5ce7?style=for-the-badge)](mcp-configs/)
+[![License](https://img.shields.io/badge/License-MIT-f39c12?style=for-the-badge)](LICENSE)
 
 ---
 
-## ✨ Why evid-skill?
+## One-Command Cross-Platform Setup
 
-In a sprawling ecosystem with over **1,489+ specialized skills**, finding the exact tool for the job is a bottleneck. `evid-skill` introduces **Zero-Shot Skill Orchestration**:
-- 🧠 **Context-Aware Inference**: Analyzes semantic intent to identify exactly what needs to be done.
-- ⚡ **Dynamic Skill Chaining**: Automatically bundles independent skills (e.g., `react-patterns` + `seo-page` + `tailwind-patterns`) to build holistic solutions.
-- 🛡️ **Autonomous Execution**: Reads necessary `SKILL.md` instructions on-the-fly and applies them without breaking your flow.
-- 📊 **Transparent Reporting**: Delivers a crisp summary of every internal operation performed.
-
----
-
-## 🛠️ How It Works
-
-```mermaid
-graph LR
-    A[User Request] -->|`/evid-skill`| B(Context Engine)
-    B --> C{Skill Inventory Scan}
-    C -->|Matches| D[Skill 1: Frontend]
-    C -->|Matches| E[Skill 2: Security]
-    C -->|Matches| F[Skill 3: DevOps]
-    D --> G[Autonomous Execution]
-    E --> G
-    F --> G
-    G --> H[Final Output & Report]
-    
-    style A fill:#2d3436,stroke:#74b9ff,stroke-width:2px,color:#fff
-    style B fill:#0984e3,stroke:#74b9ff,stroke-width:2px,color:#fff
-    style C fill:#00b894,stroke:#55efc4,stroke-width:2px,color:#fff
-    style G fill:#d63031,stroke:#ff7675,stroke-width:2px,color:#fff
+### macOS / Linux / WSL
+```bash
+git clone https://github.com/Eugenewijaya/evid-skill.git && bash evid-skill/scripts/install.sh
 ```
 
+### Windows (PowerShell)
+```powershell
+git clone https://github.com/Eugenewijaya/evid-skill.git; .\evid-skill\scripts\install.ps1
+```
+
+**What the installer sets up automatically on every device:**
+1. Installs all **22 bundled skills** into `~/.agents/skills/`, `~/.gemini/antigravity/skills/`, `~/.claude/skills/`, and `~/.cursor/skills/`.
+2. Copies **6 lean MCP profiles** (`free-forever`, `minimal-swe`, `browser-qa`, `video-motion`, `security-guardrails`, `cloud-vercel-gcp`) + master `evid-mcp.json` into `~/.gemini/antigravity/mcp-profiles/` without ever overwriting existing user secrets.
+3. Installs the **4 Vibe Coder Security Document templates** into `~/.antigravity-templates/security/`.
+4. Runs **`scripts/doctor.py`** to verify zero duplicates, valid skill frontmatters, valid MCP JSON, and working local `unslop-anything` 33-pattern UI detector.
+
 ---
 
-## 🏗️ Enterprise Architecture
+## What's Inside (103+ Verified Repos & 22 Ready Skills)
 
-evid-skill is built as a complete plugin ecosystem, providing extreme extensibility:
+### 1. UI Design Taste & Deterministic Anti-Slop Suite
+- **`unslop-anything`** (`erkamyaman/unslop-anything`) — Local zero-network detector checking **33 AI-slop UI/UX patterns** across mobile & web (`node ~/.agents/skills/unslop-anything/scripts/detect.js <path>`).
+- **`impeccable`** (`pbakaus/impeccable`) — Design vocabulary, critique, polish, and pre-ship UI audit.
+- **`interface-design`** (`Dammyjay93/interface-design`) — Design engineering craft & system consistency.
+- **`ui-skills`** (`ibelick/ui-skills`) — Curated Design Engineer rules + real-world `DESIGN.md` benchmarks (Vercel, Clerk, Mintlify, Nuxt, Oxide, etc.).
+- **`uizze`** (`uizze/uizze`, free MIT local skills) — `anti-ui-slop`, `image-to-ui`, `ui-design`, `ui-radar`, `uizze-ui`.
+- **`stitch-skills`** (`google-labs-code/stitch-skills`) — 16 official Google Stitch Agent Skills (`stitch-design`, `stitch-build`, `stitch-utilities`).
+- **`web-design-inspiration`** — Reference-first workflow using `motionsites.ai`, `studio.motionsites.ai`, `godly.website`, `land-book.com`, and `fontinlogo.com`.
+- **`anti-slop-guardrails`** — Unified UI, prose, static linting (`Ruff`, `Biome`), and security (`Semgrep`) quality gates.
+
+### 2. AI Animation, 3D & Video Production Studio (16-Tool Stack)
+- **`animation-motion-skills`** — Bundles `reanimate` (frame-by-frame reverse engineering), `LottieFiles/motion-design-skill` (timing/easing/choreography), `anidoodle` (code illustration & loops), `cinetic` (SaaS launch films), and `motionmaxxing` (anti-slop video QA).
+- **`blender-skills`** (`EL4CTEO/blender-skills`) — 28 professional Blender 5.3 workflows (modeling, PBR, Geometry Nodes, rigging, lighting, animation, Cycles/EEVEE render, glTF export).
+- **`remotion-skills`** (`remotion-dev/skills`) — 14 official Remotion Agent Skills.
+- **`ffmpeg-skill`** (`kajisho5/ffmpeg-skill`) — 41+ local FFmpeg Python tools + MCP server (`npx -y ffmpeg-skill mcp`).
+- **`video-editor-studio`** — Orchestrates the full stack including `Manim`, `three.quarks`, `react-postprocessing`, `Tweakpane`, `EffectCraft`, `Openverse`, `librosa`, `WhisperX`, `yt-dlp`, and `FFmpeg`.
+
+### 3. Pre-Launch Security Kit (4 Vibe Coder Security Docs)
+- **`vibe-security-docs`** + [`templates/security/`](templates/security/):
+  1. `SECURITY-REQUIREMENTS.md`
+  2. `THREAT-MODEL.md`
+  3. `SECURITY-ARCHITECTURE.md`
+  4. `SECURITY-CHECKLIST.md`
+
+### 4. Autonomous SWE, Personal Agents, Browser Research & Cloud Deploy
+- **`autonomous-swe-architect`** — Spec-driven development, AST knowledge graphs (`codegraph`, `serena`), context-window economy, and TDD.
+- **`n8n-nod`** (`n8n-io/nod`) — Open-source personal agent setup, self-hosting, and `create-nod-app` custom connector builder.
+- **`browser-research-agent`** — Playwright MCP, Chrome DevTools MCP, Context7, structured scraping & live DOM debugging.
+- **`deploy-vercel-gcp`** — Playwright/Vitest verification + zero-downtime Vercel & GCP (Cloud Run, GKE, Firebase) deployment.
+
+---
+
+## Repository Layout
 
 ```text
-├── .antigravity-plugin/  # Plugin definitions
-├── .antigravity/         # Core Antigravity overrides
-├── agents/               # Autonomous agents (e.g., orchestrator-agent)
-├── commands/             # Slash command definitions
-├── contexts/             # Memory persistence and context hooks
-├── examples/             # Real-world chaining scenarios
-├── hooks/                # Pre/Post execution lifecycle hooks
-├── mcp-configs/          # Model Context Protocol integrations
-├── plugins/              # Sub-plugin architecture
-├── rules/                # Orchestration heuristics and rulesets
-├── scripts/              # Cross-platform setup scripts
-├── skills/               # The core skill definitions
-└── tests/                # Unit and integration test suites
+evid-skill/
+├── catalog/
+│   ├── repos-master.json          # 103 verified, deduplicated GitHub repositories
+│   ├── repos-master.csv           # Spreadsheet-ready catalog
+│   └── design-inspiration.json    # Curated 3D/scroll & typography reference directories
+├── skills/                        # 22 ready-to-install Agent Skills
+├── templates/security/            # 4 Vibe Coder Security Document templates
+├── mcp-configs/
+│   ├── evid-mcp.json              # Master 100% Free (Rp 0) MCP configuration
+│   └── profiles/                  # 6 lean domain-specific MCP profiles
+├── scripts/
+│   ├── install.sh                 # One-command Linux / macOS / WSL installer
+│   ├── install.ps1                # One-command Windows PowerShell installer
+│   └── doctor.py                  # Deterministic zero-slop verification suite
+├── SKILL.md                       # Root orchestrator skill
+└── README.md
 ```
 
----
-
-## 🚀 Installation
-
-Install globally to make `evid-skill` your default orchestrator across all workspaces.
-
+## Verify Installation Anytime
 ```bash
-# Clone directly into your Antigravity global config
-git clone https://github.com/Eugenewijaya/evid-skill.git ~/.gemini/config/skills/evid-skill
+python3 scripts/doctor.py
 ```
-
----
-
-## 💡 Usage Examples
-
-Stop micromanaging. Start commanding.
-
-### 🎨 Scenario A: Full-Stack Feature Request
-**You:**
-> `/evid-skill scaffold a Next.js landing page with dark mode, ensure Stripe is integrated, and make it WCAG compliant.`
-
-**evid-skill (Internal Execution):**
-1. Pulls `nextjs-app-router-patterns`
-2. Pulls `stripe-integration`
-3. Pulls `ui-a11y`
-4. *Delivers the complete code in seconds.*
-
-### 🐛 Scenario B: Emergency Debugging
-**You:**
-> `/evid-skill the production database is throwing connection timeouts, investigate the logs and propose a fix.`
-
-**evid-skill (Internal Execution):**
-1. Pulls `incident-responder`
-2. Pulls `database-admin`
-3. *Identifies the root cause and writes the patch.*
-
----
-
-## 📚 Deep Dive
-
-Want to understand the inner workings of our semantic matching engine? 
-Check out the **[Usage & Architecture Documentation](docs/USAGE.md)**.
-
----
-
-<div align="center">
-  <sub>Hidup Jokoweee</sub>
-</div>

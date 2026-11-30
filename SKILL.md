@@ -1,16 +1,23 @@
 ---
 name: evid-skill
-description: Slash command /evid-skill. Kapanpun dipanggil, secara otomatis memindai seluruh 1.489+ inventaris skill, mencocokkan, dan mengeksekusi skill yang paling tepat untuk tugas pengguna.
+description: Master Zero-Shot Skill Orchestrator & 103+ Verified Repo Suite for Google Antigravity IDE. Automatically chains SWE architecture, UI design taste & anti-slop guardrails (unslop-anything, impeccable, ui-skills, interface-design, uizze, stitch-skills), 16-tool AI animation & video studio (reanimate, motion-design, anidoodle, cinetic, motionmaxxing, Blender 5.3, Remotion, FFmpeg), 4 Vibe Coder Security Docs, n8n Nod, browser research, and Vercel/GCP deployment — 100% Free (Rp 0) by default.
 ---
-# /evid-skill (Auto-Skill Orchestrator)
 
-Skill ini bertindak sebagai respons terhadap perintah `/evid-skill` dari pengguna.
-Ketika pengguna mengetikkan `/evid-skill` beserta sebuah tugas (atau merujuk pada tugas sebelumnya):
+# evid-skill v2.0.0 — Super-Master Antigravity Orchestrator
 
-1. **Analisis Konteks**: Pahami tujuan inti atau masalah yang ingin diselesaikan oleh pengguna.
-2. **Pemindaian Inventaris**: Telusuri secara mendalam deskripsi seluruh skill yang tersedia di memori Anda (baik global maupun plugin).
-3. **Pencocokan Cerdas**: Pilih kombinasi skill yang paling optimal, relevan, dan efisien untuk menyelesaikan tugas tersebut tanpa perlu intervensi manual dari pengguna.
-4. **Eksekusi Otomatis**: Jika diperlukan, gunakan tool `view_file` untuk membaca instruksi lengkap `SKILL.md` dari skill yang terpilih, lalu terapkan secara langsung.
-5. **Laporan Singkat**: Di akhir respons, sebutkan secara singkat skill apa saja yang telah otomatis dipanggil dan digabungkan oleh sistem untuk menyelesaikan tugas tersebut.
+Zero-shot skill orchestrator uniting **103+ verified open-source repositories**, **22 bundled Agent Skills**, **6 lean MCP profiles**, **4 pre-launch security document templates**, and a **local zero-network AI-slop UI detector**.
 
-Tujuan utama dari `/evid-skill` adalah menghilangkan keharusan pengguna untuk memilih skill satu per satu, memberikan pengalaman otomatisasi penuh di mana sistem yang meracik sendiri "resep" skill terbaik.
+## Domain Routing Matrix
+
+| Domain | Bundled Skills | Key Tools & Guardrails |
+|---|---|---|
+| **UI Design Taste & Anti-Slop** | `anti-slop-guardrails`, `unslop-anything`, `impeccable`, `interface-design`, `ui-skills`, `uizze-*`, `stitch-skills`, `web-design-inspiration` | 33-pattern local `detect.js`, Google Stitch 16 skills, curated `DESIGN.md` benchmarks, MotionSites/Godly/Land-book/FontInLogo references |
+| **Animation, 3D & Video Studio** | `video-editor-studio`, `animation-motion-skills`, `blender-skills`, `remotion-skills`, `ffmpeg-skill` | `reanimate`, `motion-design-skill`, `anidoodle`, `cinetic`, `motionmaxxing`, 28 Blender 5.3 workflows, 14 Remotion skills, 41+ FFmpeg tools, `Manim`, `three.quarks`, `react-postprocessing`, `Tweakpane`, `librosa`, `WhisperX`, `Openverse` |
+| **Security & Pre-Launch Audit** | `vibe-security-docs` | `SECURITY-REQUIREMENTS.md`, `THREAT-MODEL.md`, `SECURITY-ARCHITECTURE.md`, `SECURITY-CHECKLIST.md` + Semgrep/audit gates |
+| **Autonomous SWE & Agents** | `autonomous-swe-architect`, `n8n-nod` | Spec-driven dev, AST codegraph, TDD, `n8n-io/nod` personal agent & `create-nod-app` connectors |
+| **Browser Research & Cloud Deploy** | `browser-research-agent`, `deploy-vercel-gcp` | Playwright MCP, Chrome DevTools MCP, Context7, Vercel CLI, GCP/Cloud Run/Firebase |
+
+## Strict Rules
+1. **Zero Slop:** Run `unslop-anything/scripts/detect.js` on frontend UI and `scripts/doctor.py` on skill/catalog changes before shipping.
+2. **Rp 0 Default:** Never require paid MCPs or paid APIs when free local open-source equivalents exist.
+3. **Security Before Launch:** Scaffold & verify all 4 security documents from `templates/security/` before any production deployment.

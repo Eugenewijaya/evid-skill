@@ -1,1 +1,46 @@
-{ "mcpServers": { "evid-indexer": { "command": "node", "args": ["indexer.js"] } } }
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/specification/main/schema/mcp-config.schema.json",
+  "_comment": "evid-skill v2.0 Master MCP Configuration (100% Free / Rp 0 Core Defaults). Copy into ~/.gemini/antigravity/mcp_config.json or use a lean profile from mcp-configs/profiles/.",
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "description": "Live, version-exact library & framework documentation (upstash/context7)"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "description": "Structured step-by-step reasoning server"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "description": "Headless browser automation & E2E verification (microsoft/playwright-mcp)"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "description": "Live Chrome DevTools DOM, console, network & performance inspection"
+    },
+    "ffmpeg-skill": {
+      "command": "npx",
+      "args": ["-y", "ffmpeg-skill", "mcp"],
+      "description": "41+ local FFmpeg video/audio editing tools via MCP (kajisho5/ffmpeg-skill, zero cloud/API keys)"
+    },
+    "codegraph": {
+      "command": "npx",
+      "args": ["-y", "@colbymchenry/codegraph"],
+      "description": "Local AST code knowledge graph for Antigravity"
+    },
+    "context-mode": {
+      "command": "npx",
+      "args": ["-y", "context-mode"],
+      "description": "SQLite FTS5 tool-output sandbox to keep context lean"
+    },
+    "next-devtools": {
+      "command": "npx",
+      "args": ["-y", "next-devtools-mcp@latest"],
+      "description": "Next.js App Router runtime errors, routes & build inspection"
+    }
+  }
+}
