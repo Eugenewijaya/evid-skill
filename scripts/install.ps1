@@ -8,7 +8,7 @@ $RepoDir = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "  evid-skill v2.0.0 — Antigravity Super-Master Setup" -ForegroundColor Cyan
-Write-Host "  103+ Verified Repos | 22 Bundled Skills | Zero-Slop Gate" -ForegroundColor Cyan
+Write-Host "  103+ Verified Repos | 23 Bundled Skills | Zero-Slop Gate" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
 $Targets = @(

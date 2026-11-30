@@ -7,7 +7,7 @@ MCP_PROFILE="${1:-free-forever}"
 
 echo "============================================================"
 echo "  evid-skill v2.0.0 — Antigravity Super-Master Setup"
-echo "  103+ Verified Repos | 22 Bundled Skills | Zero-Slop Gate"
+echo "  103+ Verified Repos | 23 Bundled Skills | Zero-Slop Gate"
 echo "============================================================"
 
 TARGETS=(

@@ -5,7 +5,7 @@ description: Master Zero-Shot Skill Orchestrator & 103+ Verified Repo Suite for 
 
 # evid-skill v2.0.0 — Super-Master Antigravity Orchestrator
 
-Zero-shot skill orchestrator uniting **103+ verified open-source repositories**, **22 bundled Agent Skills**, **6 lean MCP profiles**, **4 pre-launch security document templates**, and a **local zero-network AI-slop UI detector**.
+Zero-shot skill orchestrator uniting **103+ verified open-source repositories**, **23 bundled Agent Skills**, **6 lean MCP profiles**, **4 pre-launch security document templates**, and a **local zero-network AI-slop UI detector**.
 
 ## Domain Routing Matrix
 

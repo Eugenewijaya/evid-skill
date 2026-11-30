@@ -1460,8 +1460,11 @@
       "stars": 12383,
       "language": "Python",
       "license": "MIT",
-      "description": "Local video editor for coding agents: 41+ FFmpeg tools with machine-readable contract and MCP server. Cut, captions, reframe, loudness, platform exports.",
-      "id": 86
+      "id": 86,
+      "summary": "Local video editor for coding agents: 41+ FFmpeg tools with machine-readable contract and MCP server. Cut, captions, reframe, loudness, platform exports.",
+      "github_description": "Local video editor for coding agents: 41+ FFmpeg tools with machine-readable contract and MCP server. Cut, captions, reframe, loudness, platform exports.",
+      "install_command": "git clone https://github.com/kajisho5/ffmpeg-skill.git",
+      "default_branch": "main"
     },
     {
       "full_name": "n8n-io/nod",
@@ -1472,8 +1475,11 @@
       "stars": 4955,
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "description": "Open-source personal agent with its own computer by n8n (chases invoices, preps calls, cancels trials) + create-nod-app connector builder skill.",
-      "id": 87
+      "id": 87,
+      "summary": "Open-source personal agent with its own computer by n8n (chases invoices, preps calls, cancels trials) + create-nod-app connector builder skill.",
+      "github_description": "Open-source personal agent with its own computer by n8n (chases invoices, preps calls, cancels trials) + create-nod-app connector builder skill.",
+      "install_command": "git clone https://github.com/n8n-io/nod.git",
+      "default_branch": "main"
     },
     {
       "full_name": "NiazMorshed2007/reanimate",
@@ -1484,8 +1490,11 @@
       "stars": 2875,
       "language": "Python",
       "license": "MIT",
-      "description": "Reverse-engineer any reference animation frame by frame, extract timing deltas, and verify your recreation moves identically.",
-      "id": 88
+      "id": 88,
+      "summary": "Reverse-engineer any reference animation frame by frame, extract timing deltas, and verify your recreation moves identically.",
+      "github_description": "Reverse-engineer any reference animation frame by frame, extract timing deltas, and verify your recreation moves identically.",
+      "install_command": "git clone https://github.com/NiazMorshed2007/reanimate.git",
+      "default_branch": "main"
     },
     {
       "full_name": "LottieFiles/motion-design-skill",
@@ -1496,8 +1505,11 @@
       "stars": 3931,
       "language": "Markdown",
       "license": "MIT",
-      "description": "Universal motion design principles for AI agents: timing, easing curves, choreography, and Disney animation principles.",
-      "id": 89
+      "id": 89,
+      "summary": "Universal motion design principles for AI agents: timing, easing curves, choreography, and Disney animation principles.",
+      "github_description": "Universal motion design principles for AI agents: timing, easing curves, choreography, and Disney animation principles.",
+      "install_command": "git clone https://github.com/LottieFiles/motion-design-skill.git",
+      "default_branch": "main"
     },
     {
       "full_name": "alexgreensh/anidoodle",
@@ -1508,8 +1520,11 @@
       "stars": 2394,
       "language": "TypeScript",
       "license": "MIT",
-      "description": "Art and animation written as code: deterministic illustrations, doodles, looping animations, interactive web art, and scored films.",
-      "id": 90
+      "id": 90,
+      "summary": "Art and animation written as code: deterministic illustrations, doodles, looping animations, interactive web art, and scored films.",
+      "github_description": "Art and animation written as code: deterministic illustrations, doodles, looping animations, interactive web art, and scored films.",
+      "install_command": "git clone https://github.com/alexgreensh/anidoodle.git",
+      "default_branch": "main"
     },
     {
       "full_name": "Leonxlnx/cinetic",
@@ -1520,8 +1535,11 @@
       "stars": 1536,
       "language": "TypeScript",
       "license": "MIT",
-      "description": "Cinematic SaaS launch films, product teasers, and motion design from code directed by your coding agent.",
-      "id": 91
+      "id": 91,
+      "summary": "Cinematic SaaS launch films, product teasers, and motion design from code directed by your coding agent.",
+      "github_description": "Cinematic SaaS launch films, product teasers, and motion design from code directed by your coding agent.",
+      "install_command": "git clone https://github.com/Leonxlnx/cinetic.git",
+      "default_branch": "main"
     },
     {
       "full_name": "Tejashmakwana/motionmaxxing",
@@ -1532,8 +1550,11 @@
       "stars": 1921,
       "language": "TypeScript",
       "license": "MIT",
-      "description": "Looksmaxxing for motion graphics: audits layout, composition, typography, and keyframes to eliminate AI video slop.",
-      "id": 92
+      "id": 92,
+      "summary": "Looksmaxxing for motion graphics: audits layout, composition, typography, and keyframes to eliminate AI video slop.",
+      "github_description": "Looksmaxxing for motion graphics: audits layout, composition, typography, and keyframes to eliminate AI video slop.",
+      "install_command": "git clone https://github.com/Tejashmakwana/motionmaxxing.git",
+      "default_branch": "main"
     },
     {
       "full_name": "EL4CTEO/blender-skills",
@@ -1544,8 +1565,11 @@
       "stars": 3396,
       "language": "Python",
       "license": "MIT",
-      "description": "28 professional Blender 5.3 workflow Agent Skills: modeling, UVs, PBR, baking, Geometry Nodes, rigging, animation, rendering, and export.",
-      "id": 93
+      "id": 93,
+      "summary": "28 professional Blender 5.3 workflow Agent Skills: modeling, UVs, PBR, baking, Geometry Nodes, rigging, animation, rendering, and export.",
+      "github_description": "28 professional Blender 5.3 workflow Agent Skills: modeling, UVs, PBR, baking, Geometry Nodes, rigging, animation, rendering, and export.",
+      "install_command": "git clone https://github.com/EL4CTEO/blender-skills.git",
+      "default_branch": "main"
     },
     {
       "full_name": "Alchemist0823/three.quarks",
@@ -1556,8 +1580,11 @@
       "stars": 2100,
       "language": "TypeScript",
       "license": "MIT",
-      "description": "High-performance 3D particle VFX engine (sparks, smoke, fire) for Three.js scenes.",
-      "id": 94
+      "id": 94,
+      "summary": "High-performance 3D particle VFX engine (sparks, smoke, fire) for Three.js scenes.",
+      "github_description": "High-performance 3D particle VFX engine (sparks, smoke, fire) for Three.js scenes.",
+      "install_command": "git clone https://github.com/Alchemist0823/three.quarks.git",
+      "default_branch": "main"
     },
     {
       "full_name": "pmndrs/react-postprocessing",
@@ -1568,8 +1595,11 @@
       "stars": 3900,
       "language": "TypeScript",
       "license": "MIT",
-      "description": "Cinematic post-processing effects (bloom, depth-of-field, chromatic aberration) for React Three Fiber.",
-      "id": 95
+      "id": 95,
+      "summary": "Cinematic post-processing effects (bloom, depth-of-field, chromatic aberration) for React Three Fiber.",
+      "github_description": "Cinematic post-processing effects (bloom, depth-of-field, chromatic aberration) for React Three Fiber.",
+      "install_command": "git clone https://github.com/pmndrs/react-postprocessing.git",
+      "default_branch": "main"
     },
     {
       "full_name": "cocopon/tweakpane",
@@ -1580,8 +1610,11 @@
       "stars": 4900,
       "language": "TypeScript",
       "license": "MIT",
-      "description": "Compact live-slider GUI panel for real-time parameter tuning of animations, shaders, and 3D scenes.",
-      "id": 96
+      "id": 96,
+      "summary": "Compact live-slider GUI panel for real-time parameter tuning of animations, shaders, and 3D scenes.",
+      "github_description": "Compact live-slider GUI panel for real-time parameter tuning of animations, shaders, and 3D scenes.",
+      "install_command": "git clone https://github.com/cocopon/tweakpane.git",
+      "default_branch": "main"
     },
     {
       "full_name": "WordPress/openverse",
@@ -1592,8 +1625,11 @@
       "stars": 1400,
       "language": "Python",
       "license": "MIT",
-      "description": "Open-licensed audio, music, and image search engine with verified Creative Commons license attribution.",
-      "id": 97
+      "id": 97,
+      "summary": "Open-licensed audio, music, and image search engine with verified Creative Commons license attribution.",
+      "github_description": "Open-licensed audio, music, and image search engine with verified Creative Commons license attribution.",
+      "install_command": "git clone https://github.com/WordPress/openverse.git",
+      "default_branch": "main"
     },
     {
       "full_name": "librosa/librosa",
@@ -1604,8 +1640,11 @@
       "stars": 7600,
       "language": "Python",
       "license": "ISC",
-      "description": "Python audio analysis & music beat-tracking library for beat-synced video cuts and motion choreography.",
-      "id": 98
+      "id": 98,
+      "summary": "Python audio analysis & music beat-tracking library for beat-synced video cuts and motion choreography.",
+      "github_description": "Python audio analysis & music beat-tracking library for beat-synced video cuts and motion choreography.",
+      "install_command": "git clone https://github.com/librosa/librosa.git",
+      "default_branch": "main"
     },
     {
       "full_name": "m-bain/whisperX",
@@ -1616,8 +1655,11 @@
       "stars": 15000,
       "language": "Python",
       "license": "BSD-4-Clause",
-      "description": "Fast automatic speech recognition with accurate word-level timestamp alignment and speaker diarization.",
-      "id": 99
+      "id": 99,
+      "summary": "Fast automatic speech recognition with accurate word-level timestamp alignment and speaker diarization.",
+      "github_description": "Fast automatic speech recognition with accurate word-level timestamp alignment and speaker diarization.",
+      "install_command": "git clone https://github.com/m-bain/whisperX.git",
+      "default_branch": "main"
     },
     {
       "full_name": "ibelick/ui-skills",
@@ -1628,8 +1670,11 @@
       "stars": 11558,
       "language": "TypeScript",
       "license": "MIT",
-      "description": "Curated skills for Design Engineers plus real-world DESIGN.md benchmarks (Vercel, Clerk, Mintlify, Nuxt, Oxide, etc.).",
-      "id": 100
+      "id": 100,
+      "summary": "Curated skills for Design Engineers plus real-world DESIGN.md benchmarks (Vercel, Clerk, Mintlify, Nuxt, Oxide, etc.).",
+      "github_description": "Curated skills for Design Engineers plus real-world DESIGN.md benchmarks (Vercel, Clerk, Mintlify, Nuxt, Oxide, etc.).",
+      "install_command": "git clone https://github.com/ibelick/ui-skills.git",
+      "default_branch": "main"
     },
     {
       "full_name": "Dammyjay93/interface-design",
@@ -1640,8 +1685,11 @@
       "stars": 6061,
       "language": "Markdown",
       "license": "MIT",
-      "description": "Design engineering craft, system memory, and consistent UI enforcement for coding agents.",
-      "id": 101
+      "id": 101,
+      "summary": "Design engineering craft, system memory, and consistent UI enforcement for coding agents.",
+      "github_description": "Design engineering craft, system memory, and consistent UI enforcement for coding agents.",
+      "install_command": "git clone https://github.com/Dammyjay93/interface-design.git",
+      "default_branch": "main"
     },
     {
       "full_name": "uizze/uizze",
@@ -1652,8 +1700,11 @@
       "stars": 1200,
       "language": "Markdown",
       "license": "MIT",
-      "description": "Free MIT UI design skills (anti-ui-slop, image-to-ui, ui-design, ui-radar, uizze-ui) for local UI craft without requiring paid MCP.",
-      "id": 102
+      "id": 102,
+      "summary": "Free MIT UI design skills (anti-ui-slop, image-to-ui, ui-design, ui-radar, uizze-ui) for local UI craft without requiring paid MCP.",
+      "github_description": "Free MIT UI design skills (anti-ui-slop, image-to-ui, ui-design, ui-radar, uizze-ui) for local UI craft without requiring paid MCP.",
+      "install_command": "git clone https://github.com/uizze/uizze.git",
+      "default_branch": "main"
     },
     {
       "full_name": "erkamyaman/unslop-anything",
@@ -1664,8 +1715,12 @@
       "stars": 692,
       "language": "JavaScript",
       "license": "MIT",
-      "description": "Local zero-network deterministic detector checking 33 AI-slop UI/UX patterns across mobile & web apps.",
-      "id": 103
+      "id": 103,
+      "summary": "Local zero-network deterministic detector checking 33 AI-slop UI/UX patterns across mobile & web apps.",
+      "github_description": "Local zero-network deterministic detector checking 33 AI-slop UI/UX patterns across mobile & web apps.",
+      "install_command": "git clone https://github.com/erkamyaman/unslop-anything.git",
+      "default_branch": "main"
     }
-  ]
+  ],
+  "total_stars": 4302285
 }

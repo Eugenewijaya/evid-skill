@@ -1,104 +1,104 @@
-id,full_name,pillar,type,url,description
-1,bangtutorial/bang-motion,Video Editing & Motion Graphics,SKILL.md,https://github.com/bangtutorial/bang-motion,
-2,heygen-com/hyperframes,Video Editing & Motion Graphics,SKILL.md + CLI Engine,https://github.com/heygen-com/hyperframes,
-3,yt-dlp/yt-dlp,Video Editing & Motion Graphics,CLI Engine,https://github.com/yt-dlp/yt-dlp,
-4,openai/whisper,Video Editing & Motion Graphics,CLI Engine,https://github.com/openai/whisper,
-5,ychoi-kr/claude-ffmpeg-skill,Video Editing & Motion Graphics,SKILL.md,https://github.com/ychoi-kr/claude-ffmpeg-skill,
-6,kurbaitaev/ghost-editor,Video Editing & Motion Graphics,SKILL.md + CLI Engine,https://github.com/kurbaitaev/ghost-editor,
-7,AgriciDaniel/claude-shorts,Video Editing & Motion Graphics,SKILL.md,https://github.com/AgriciDaniel/claude-shorts,
-8,CloudAI-X/threejs-skills,Video Editing & Motion Graphics,SKILL.md,https://github.com/CloudAI-X/threejs-skills,
-9,iart-ai/motion-skills,Video Editing & Motion Graphics,SKILL.md,https://github.com/iart-ai/motion-skills,
-10,Barty-Bart/motion-graphics,Video Editing & Motion Graphics,SKILL.md,https://github.com/Barty-Bart/motion-graphics,
-11,mattypark/Motion-graphics-skill,Video Editing & Motion Graphics,SKILL.md,https://github.com/mattypark/Motion-graphics-skill,
-12,LPengYang/MotionClone,Video Editing & Motion Graphics,CLI Engine,https://github.com/LPengYang/MotionClone,
-13,zhuyansen/awesome-claude-video-skills,Video Editing & Motion Graphics,SKILL.md Catalog,https://github.com/zhuyansen/awesome-claude-video-skills,
-14,FFmpeg/FFmpeg,Video Editing & Motion Graphics,CLI Engine,https://github.com/FFmpeg/FFmpeg,
-15,remotion-dev/remotion,Video Editing & Motion Graphics,CLI Engine,https://github.com/remotion-dev/remotion,
-16,remotion-dev/skills,Video Editing & Motion Graphics,SKILL.md,https://github.com/remotion-dev/skills,
-17,mromidev/claude-animated-shorts,Video Editing & Motion Graphics,SKILL.md,https://github.com/mromidev/claude-animated-shorts,
-18,3b1b/manim,Video Editing & Motion Graphics,CLI Engine,https://github.com/3b1b/manim,
-19,google-antigravity/antigravity-sdk-python,Native Antigravity Plugins,Native Antigravity Plugin,https://github.com/google-antigravity/antigravity-sdk-python,
-20,rmyndharis/antigravity-skills,Native Antigravity Plugins,SKILL.md,https://github.com/rmyndharis/antigravity-skills,
-21,rominirani/antigravity-skills,Native Antigravity Plugins,SKILL.md,https://github.com/rominirani/antigravity-skills,
-22,google-labs-code/stitch-skills,Native Antigravity Plugins,SKILL.md,https://github.com/google-labs-code/stitch-skills,
-23,google/elephant-goldfish-model,Native Antigravity Plugins,Native Antigravity Plugin,https://github.com/google/elephant-goldfish-model,
-24,google/artemis,Native Antigravity Plugins,Native Antigravity Plugin,https://github.com/google/artemis,
-25,INK-Q/agy-fast,Native Antigravity Plugins,Native Antigravity Plugin,https://github.com/INK-Q/agy-fast,
-26,jlcodes99/vscode-antigravity-cockpit,Native Antigravity Plugins,Native Antigravity Plugin,https://github.com/jlcodes99/vscode-antigravity-cockpit,
-27,elviscjn-cjn/antigravity-context-viewer,Native Antigravity Plugins,Native Antigravity Plugin,https://github.com/elviscjn-cjn/antigravity-context-viewer,
-28,n2ns/antigravity-panel,Native Antigravity Plugins,Native Antigravity Plugin,https://github.com/n2ns/antigravity-panel,
-29,compnew2006/Spec-Kit-Antigravity-Skills,Native Antigravity Plugins,SKILL.md,https://github.com/compnew2006/Spec-Kit-Antigravity-Skills,
-30,obra/superpowers,Software Engineering & Architecture,SKILL.md,https://github.com/obra/superpowers,
-31,affaan-m/ECC,Software Engineering & Architecture,SKILL.md,https://github.com/affaan-m/ECC,
-32,anthropics/skills,Software Engineering & Architecture,SKILL.md,https://github.com/anthropics/skills,
-33,Graphify-Labs/graphify,Software Engineering & Architecture,SKILL.md + CLI Engine,https://github.com/Graphify-Labs/graphify,
-34,github/spec-kit,Software Engineering & Architecture,SKILL.md + CLI Engine,https://github.com/github/spec-kit,
-35,garrytan/gstack,Software Engineering & Architecture,SKILL.md,https://github.com/garrytan/gstack,
-36,addyosmani/agent-skills,Software Engineering & Architecture,SKILL.md,https://github.com/addyosmani/agent-skills,
-37,ComposioHQ/awesome-claude-skills,Software Engineering & Architecture,SKILL.md Catalog,https://github.com/ComposioHQ/awesome-claude-skills,
-38,colbymchenry/codegraph,Software Engineering & Architecture,MCP Server,https://github.com/colbymchenry/codegraph,
-39,gsd-build/get-shit-done,Software Engineering & Architecture,SKILL.md,https://github.com/gsd-build/get-shit-done,
-40,bmad-code-org/BMAD-METHOD,Software Engineering & Architecture,SKILL.md,https://github.com/bmad-code-org/BMAD-METHOD,
-41,sickn33/agentic-awesome-skills,Software Engineering & Architecture,SKILL.md + MCP Server,https://github.com/sickn33/agentic-awesome-skills,
-42,wshobson/agents,Software Engineering & Architecture,Native Antigravity Plugin,https://github.com/wshobson/agents,
-43,vercel-labs/skills,Software Engineering & Architecture,CLI Engine,https://github.com/vercel-labs/skills,
-44,mksglu/context-mode,Software Engineering & Architecture,MCP Server,https://github.com/mksglu/context-mode,
-45,oraios/serena,Software Engineering & Architecture,MCP Server,https://github.com/oraios/serena,
-46,gastownhall/beads,Software Engineering & Architecture,CLI Engine,https://github.com/gastownhall/beads,
-47,nextlevelbuilder/ui-ux-pro-max-skill,Anti-Slop Guardrails & Craft,SKILL.md,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill,
-48,pbakaus/impeccable,Anti-Slop Guardrails & Craft,SKILL.md,https://github.com/pbakaus/impeccable,
-49,blader/humanizer,Anti-Slop Guardrails & Craft,SKILL.md,https://github.com/blader/humanizer,
-50,heydamir/unslop,Anti-Slop Guardrails & Craft,SKILL.md,https://github.com/heydamir/unslop,
-51,Motionsites-AI/claude-skill,Anti-Slop Guardrails & Craft,SKILL.md,https://github.com/Motionsites-AI/claude-skill,
-52,Gesso-Build/skills,Anti-Slop Guardrails & Craft,SKILL.md,https://github.com/Gesso-Build/skills,
-53,ehmo/slopkit,Anti-Slop Guardrails & Craft,SKILL.md,https://github.com/ehmo/slopkit,
-54,astral-sh/ruff,Anti-Slop Guardrails & Craft,CLI Engine,https://github.com/astral-sh/ruff,
-55,biomejs/biome,Anti-Slop Guardrails & Craft,CLI Engine,https://github.com/biomejs/biome,
-56,semgrep/semgrep,Anti-Slop Guardrails & Craft,CLI Engine,https://github.com/semgrep/semgrep,
-57,semgrep/mcp,Anti-Slop Guardrails & Craft,MCP Server,https://github.com/semgrep/mcp,
-58,SnailSploit/Claude-Red,Anti-Slop Guardrails & Craft,SKILL.md,https://github.com/SnailSploit/Claude-Red,
-59,firecrawl/firecrawl,Browser & Web Scraping,CLI Engine,https://github.com/firecrawl/firecrawl,
-60,browser-use/browser-use,Browser & Web Scraping,CLI Engine,https://github.com/browser-use/browser-use,
-61,unclecode/crawl4ai,Browser & Web Scraping,CLI Engine,https://github.com/unclecode/crawl4ai,
-62,upstash/context7,Browser & Web Scraping,MCP Server,https://github.com/upstash/context7,
-63,ChromeDevTools/chrome-devtools-mcp,Browser & Web Scraping,MCP Server,https://github.com/ChromeDevTools/chrome-devtools-mcp,
-64,vercel-labs/agent-browser,Browser & Web Scraping,CLI Engine,https://github.com/vercel-labs/agent-browser,
-65,microsoft/playwright-mcp,Browser & Web Scraping,MCP Server,https://github.com/microsoft/playwright-mcp,
-66,browserbase/stagehand,Browser & Web Scraping,CLI Engine,https://github.com/browserbase/stagehand,
-67,apify/apify-mcp-server,Browser & Web Scraping,MCP Server,https://github.com/apify/apify-mcp-server,
-68,firecrawl/firecrawl-mcp-server,Browser & Web Scraping,MCP Server,https://github.com/firecrawl/firecrawl-mcp-server,
-69,SawyerHood/dev-browser,Browser & Web Scraping,SKILL.md,https://github.com/SawyerHood/dev-browser,
-70,exa-labs/exa-mcp-server,Browser & Web Scraping,MCP Server,https://github.com/exa-labs/exa-mcp-server,
-71,microsoft/playwright,"Debugging, Testing & Cloud Deploy",CLI Engine,https://github.com/microsoft/playwright,
-72,modelcontextprotocol/servers,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/modelcontextprotocol/servers,
-73,vercel-labs/agent-skills,"Debugging, Testing & Cloud Deploy",SKILL.md,https://github.com/vercel-labs/agent-skills,
-74,github/github-mcp-server,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/github/github-mcp-server,
-75,vitest-dev/vitest,"Debugging, Testing & Cloud Deploy",CLI Engine,https://github.com/vitest-dev/vitest,
-76,googleapis/mcp-toolbox,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/googleapis/mcp-toolbox,
-77,vercel/vercel,"Debugging, Testing & Cloud Deploy",CLI Engine,https://github.com/vercel/vercel,
-78,firebase/firebase-tools,"Debugging, Testing & Cloud Deploy",CLI Engine,https://github.com/firebase/firebase-tools,
-79,docker/mcp-gateway,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/docker/mcp-gateway,
-80,hashicorp/terraform-mcp-server,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/hashicorp/terraform-mcp-server,
-81,getsentry/toolkit,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/getsentry/toolkit,
-82,googleapis/gcloud-mcp,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/googleapis/gcloud-mcp,
-83,vercel/next-devtools-mcp,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/vercel/next-devtools-mcp,
-84,GoogleCloudPlatform/cloud-run-mcp,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/GoogleCloudPlatform/cloud-run-mcp,
-85,GoogleCloudPlatform/gke-mcp,"Debugging, Testing & Cloud Deploy",MCP Server,https://github.com/GoogleCloudPlatform/gke-mcp,
-86,kajisho5/ffmpeg-skill,Video Editing & Motion Graphics,SKILL.md + MCP,https://github.com/kajisho5/ffmpeg-skill,"Local video editor for coding agents: 41+ FFmpeg tools with machine-readable contract and MCP server. Cut, captions, reframe, loudness, platform exports."
-87,n8n-io/nod,Autonomous SWE & Personal Agents,App + SKILL.md,https://github.com/n8n-io/nod,"Open-source personal agent with its own computer by n8n (chases invoices, preps calls, cancels trials) + create-nod-app connector builder skill."
-88,NiazMorshed2007/reanimate,Video Editing & Motion Graphics,SKILL.md,https://github.com/NiazMorshed2007/reanimate,"Reverse-engineer any reference animation frame by frame, extract timing deltas, and verify your recreation moves identically."
-89,LottieFiles/motion-design-skill,Video Editing & Motion Graphics,SKILL.md,https://github.com/LottieFiles/motion-design-skill,"Universal motion design principles for AI agents: timing, easing curves, choreography, and Disney animation principles."
-90,alexgreensh/anidoodle,Video Editing & Motion Graphics,SKILL.md,https://github.com/alexgreensh/anidoodle,"Art and animation written as code: deterministic illustrations, doodles, looping animations, interactive web art, and scored films."
-91,Leonxlnx/cinetic,Video Editing & Motion Graphics,SKILL.md,https://github.com/Leonxlnx/cinetic,"Cinematic SaaS launch films, product teasers, and motion design from code directed by your coding agent."
-92,Tejashmakwana/motionmaxxing,Video Editing & Motion Graphics,SKILL.md,https://github.com/Tejashmakwana/motionmaxxing,"Looksmaxxing for motion graphics: audits layout, composition, typography, and keyframes to eliminate AI video slop."
-93,EL4CTEO/blender-skills,Video Editing & Motion Graphics,SKILL.md,https://github.com/EL4CTEO/blender-skills,"28 professional Blender 5.3 workflow Agent Skills: modeling, UVs, PBR, baking, Geometry Nodes, rigging, animation, rendering, and export."
-94,Alchemist0823/three.quarks,Video Editing & Motion Graphics,Library,https://github.com/Alchemist0823/three.quarks,"High-performance 3D particle VFX engine (sparks, smoke, fire) for Three.js scenes."
-95,pmndrs/react-postprocessing,Video Editing & Motion Graphics,Library,https://github.com/pmndrs/react-postprocessing,"Cinematic post-processing effects (bloom, depth-of-field, chromatic aberration) for React Three Fiber."
-96,cocopon/tweakpane,Video Editing & Motion Graphics,Library,https://github.com/cocopon/tweakpane,"Compact live-slider GUI panel for real-time parameter tuning of animations, shaders, and 3D scenes."
-97,WordPress/openverse,Video Editing & Motion Graphics,API / Tool,https://github.com/WordPress/openverse,"Open-licensed audio, music, and image search engine with verified Creative Commons license attribution."
-98,librosa/librosa,Video Editing & Motion Graphics,Library,https://github.com/librosa/librosa,Python audio analysis & music beat-tracking library for beat-synced video cuts and motion choreography.
-99,m-bain/whisperX,Video Editing & Motion Graphics,CLI / Library,https://github.com/m-bain/whisperX,Fast automatic speech recognition with accurate word-level timestamp alignment and speaker diarization.
-100,ibelick/ui-skills,UI/UX Design & Anti-Slop,SKILL.md,https://github.com/ibelick/ui-skills,"Curated skills for Design Engineers plus real-world DESIGN.md benchmarks (Vercel, Clerk, Mintlify, Nuxt, Oxide, etc.)."
-101,Dammyjay93/interface-design,UI/UX Design & Anti-Slop,SKILL.md,https://github.com/Dammyjay93/interface-design,"Design engineering craft, system memory, and consistent UI enforcement for coding agents."
-102,uizze/uizze,UI/UX Design & Anti-Slop,SKILL.md,https://github.com/uizze/uizze,"Free MIT UI design skills (anti-ui-slop, image-to-ui, ui-design, ui-radar, uizze-ui) for local UI craft without requiring paid MCP."
-103,erkamyaman/unslop-anything,UI/UX Design & Anti-Slop,SKILL.md + CLI,https://github.com/erkamyaman/unslop-anything,Local zero-network deterministic detector checking 33 AI-slop UI/UX patterns across mobile & web apps.
+id,full_name,pillar,type,stars,language,license,url,summary,install_command
+1,bangtutorial/bang-motion,Video Editing & Motion Graphics,SKILL.md,3282,HTML,MIT,https://github.com/bangtutorial/bang-motion,"Browser motion graphics skill (openers, promos, kinetic typography, 5 explainer styles) to single index.html",npx skills add bangtutorial/bang-motion
+2,heygen-com/hyperframes,Video Editing & Motion Graphics,SKILL.md + CLI Engine,92787,TypeScript,Apache-2.0,https://github.com/heygen-com/hyperframes,"Open-source AI video editor by HeyGen: write HTML, render deterministic MP4 or edit raw footage",npx skills add heygen-com/hyperframes
+3,yt-dlp/yt-dlp,Video Editing & Motion Graphics,CLI Engine,211683,Python,Unlicense,https://github.com/yt-dlp/yt-dlp,Feature-rich command-line audio/video downloader for footage ingestion & reference capture,pip install -U yt-dlp
+4,openai/whisper,Video Editing & Motion Graphics,CLI Engine,113769,Python,MIT,https://github.com/openai/whisper,"Robust speech recognition for word-level transcription, auto-captions & silence/cut detection",pip install -U openai-whisper
+5,ychoi-kr/claude-ffmpeg-skill,Video Editing & Motion Graphics,SKILL.md,77,Python,MIT,https://github.com/ychoi-kr/claude-ffmpeg-skill,"Agent skill for FFmpeg video editing, transcoding, clipping, audio mixing & filtergraphs",npx skills add ychoi-kr/claude-ffmpeg-skill
+6,kurbaitaev/ghost-editor,Video Editing & Motion Graphics,SKILL.md + CLI Engine,946,Python,MIT,https://github.com/kurbaitaev/ghost-editor,"Open-source AI video editor: raw talking-head take in, finished reel out across 19 visual styles",npx skills add kurbaitaev/ghost-editor
+7,AgriciDaniel/claude-shorts,Video Editing & Motion Graphics,SKILL.md,611,Python,MIT,https://github.com/AgriciDaniel/claude-shorts,"Longform-to-shortform video creator with Remotion animated captions, AI segment scoring & audio boundary snapping",npx skills add AgriciDaniel/claude-shorts
+8,CloudAI-X/threejs-skills,Video Editing & Motion Graphics,SKILL.md,4568,Markdown,MIT,https://github.com/CloudAI-X/threejs-skills,"Three.js 3D scene, camera choreography, shader & WebGL animation skills for coding agents",npx skills add CloudAI-X/threejs-skills
+9,iart-ai/motion-skills,Video Editing & Motion Graphics,SKILL.md,2407,HTML,MIT,https://github.com/iart-ai/motion-skills,"56 open-source motion graphics & video skills (19 installable packs): kinetic type, data-viz, WebGL, Manim",npx skills add iart-ai/motion-skills
+10,Barty-Bart/motion-graphics,Video Editing & Motion Graphics,SKILL.md,1595,HTML,NOASSERTION,https://github.com/Barty-Bart/motion-graphics,Motion-graphics design & animation skill pack for autonomous coding agents,npx skills add Barty-Bart/motion-graphics
+11,mattypark/Motion-graphics-skill,Video Editing & Motion Graphics,SKILL.md,172,Markdown,Unspecified,https://github.com/mattypark/Motion-graphics-skill,"Plan, animate, edit, caption & sound-design complete videos rendered locally without After Effects",npx skills add mattypark/Motion-graphics-skill
+12,LPengYang/MotionClone,Video Editing & Motion Graphics,CLI Engine,632,Python,Unspecified,https://github.com/LPengYang/MotionClone,ICLR 2025 training-free motion cloning for controllable video generation (Bujiazi/MotionClone redirects here),git clone --depth 1 https://github.com/LPengYang/MotionClone.git
+13,zhuyansen/awesome-claude-video-skills,Video Editing & Motion Graphics,SKILL.md Catalog,3049,Markdown,NOASSERTION,https://github.com/zhuyansen/awesome-claude-video-skills,Curated directory of 180+ security-graded open-source video & motion agent skills,npx skills add zhuyansen/awesome-claude-video-skills
+14,FFmpeg/FFmpeg,Video Editing & Motion Graphics,CLI Engine,68449,C,NOASSERTION,https://github.com/FFmpeg/FFmpeg,"Universal multimedia engine for cutting, compositing, encoding & streaming (verified base replacing 404 kajisho5/ffmepg-skill)",sudo apt-get install -y ffmpeg  # macOS: brew install ffmpeg
+15,remotion-dev/remotion,Video Editing & Motion Graphics,CLI Engine,76605,TypeScript,NOASSERTION,https://github.com/remotion-dev/remotion,Programmatic React video creation & headless MP4 rendering engine,npx create-video@latest
+16,remotion-dev/skills,Video Editing & Motion Graphics,SKILL.md,8421,TypeScript,Unspecified,https://github.com/remotion-dev/skills,Official Remotion agent skills for deterministic React-based video production,npx skills add remotion-dev/skills
+17,mromidev/claude-animated-shorts,Video Editing & Motion Graphics,SKILL.md,5604,TypeScript,MIT,https://github.com/mromidev/claude-animated-shorts,Three.js + Remotion animated story shorts skill (verified 3D skill replacing 404 impertio-studio/threejs-claude-skill-package),npx skills add mromidev/claude-animated-shorts
+18,3b1b/manim,Video Editing & Motion Graphics,CLI Engine,97101,Python,MIT,https://github.com/3b1b/manim,Programmatic mathematical & technical explanatory animation engine,pip install manim
+19,google-antigravity/antigravity-sdk-python,Native Antigravity Plugins,Native Antigravity Plugin,4314,Python,Apache-2.0,https://github.com/google-antigravity/antigravity-sdk-python,Official Python SDK for building and orchestrating Google Antigravity agents,pip install antigravity-sdk
+20,rmyndharis/antigravity-skills,Native Antigravity Plugins,SKILL.md,2148,JavaScript,MIT,https://github.com/rmyndharis/antigravity-skills,Curated collection of production Agent Skills purpose-built for Google Antigravity,npx skills add rmyndharis/antigravity-skills
+21,rominirani/antigravity-skills,Native Antigravity Plugins,SKILL.md,628,Python,Unspecified,https://github.com/rominirani/antigravity-skills,Reference sample skills & patterns for Google Antigravity IDE,npx skills add rominirani/antigravity-skills
+22,google-labs-code/stitch-skills,Native Antigravity Plugins,SKILL.md,14379,TypeScript,Apache-2.0,https://github.com/google-labs-code/stitch-skills,Google Labs Agent Skills designed for Stitch MCP & Antigravity UI generation,npx skills add google-labs-code/stitch-skills
+23,google/elephant-goldfish-model,Native Antigravity Plugins,Native Antigravity Plugin,24038,Python,Apache-2.0,https://github.com/google/elephant-goldfish-model,Google open-source plugin for designing and reviewing software architecture with agents,git clone --depth 1 https://github.com/google/elephant-goldfish-model.git
+24,google/artemis,Native Antigravity Plugins,Native Antigravity Plugin,18276,Python,Apache-2.0,https://github.com/google/artemis,Natural-language Android E2E automation integrated with Google Antigravity,git clone --depth 1 https://github.com/google/artemis.git
+25,INK-Q/agy-fast,Native Antigravity Plugins,Native Antigravity Plugin,2743,TypeScript,MIT,https://github.com/INK-Q/agy-fast,Non-invasive MCP accelerator for Antigravity IDE/CLI: cuts LLM turns (-34%) & token usage (-31%),npx -y agy-fast@latest
+26,jlcodes99/vscode-antigravity-cockpit,Native Antigravity Plugins,Native Antigravity Plugin,4870,TypeScript,MIT,https://github.com/jlcodes99/vscode-antigravity-cockpit,"VS Code / Antigravity extension for monitoring AI quotas, models & Webview cockpit",git clone --depth 1 https://github.com/jlcodes99/vscode-antigravity-cockpit.git
+27,elviscjn-cjn/antigravity-context-viewer,Native Antigravity Plugins,Native Antigravity Plugin,2012,JavaScript,MIT,https://github.com/elviscjn-cjn/antigravity-context-viewer,"Real-time context window, quota, generation speed & token history dashboard for Antigravity 2.x",git clone --depth 1 https://github.com/elviscjn-cjn/antigravity-context-viewer.git
+28,n2ns/antigravity-panel,Native Antigravity Plugins,Native Antigravity Plugin,954,TypeScript,Apache-2.0,https://github.com/n2ns/antigravity-panel,"Antigravity IDE quota monitor, Brain cache manager, auto-accept mode & AI commit generator",git clone --depth 1 https://github.com/n2ns/antigravity-panel.git
+29,compnew2006/Spec-Kit-Antigravity-Skills,Native Antigravity Plugins,SKILL.md,75,Shell,Unspecified,https://github.com/compnew2006/Spec-Kit-Antigravity-Skills,Spec-Driven Development autonomous SDLC skill suite tailored for Google Antigravity,npx skills add compnew2006/Spec-Kit-Antigravity-Skills
+30,obra/superpowers,Software Engineering & Architecture,SKILL.md,329964,Shell,MIT,https://github.com/obra/superpowers,"Disciplined agentic skills framework: brainstorming, TDD, systematic debugging, plan execution & subagents",npx skills add obra/superpowers
+31,affaan-m/ECC,Software Engineering & Architecture,SKILL.md,313065,JavaScript,MIT,https://github.com/affaan-m/ECC,"Agent harness performance optimization: skills, instincts, persistent memory & research-first workflows",npx skills add affaan-m/ECC
+32,anthropics/skills,Software Engineering & Architecture,SKILL.md,202383,Python,Unspecified,https://github.com/anthropics/skills,"Official Anthropic open Agent Skills repository (documents, frontend, MCP builder, skill-creator)",npx skills add anthropics/skills
+33,Graphify-Labs/graphify,Software Engineering & Architecture,SKILL.md + CLI Engine,155051,Python,Apache-2.0,https://github.com/Graphify-Labs/graphify,"Local deterministic AST parser turning any codebase, SQL schema & docs into a queryable knowledge graph",npx skills add Graphify-Labs/graphify
+34,github/spec-kit,Software Engineering & Architecture,SKILL.md + CLI Engine,152945,Python,MIT,https://github.com/github/spec-kit,GitHub official Spec-Driven Development toolkit for structured autonomous engineering,uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+35,garrytan/gstack,Software Engineering & Architecture,SKILL.md,143043,TypeScript,MIT,https://github.com/garrytan/gstack,"23 opinionated autonomous engineering personas: CEO, Designer, Eng Manager, Release Manager & QA",npx skills add garrytan/gstack
+36,addyosmani/agent-skills,Software Engineering & Architecture,SKILL.md,121386,JavaScript,MIT,https://github.com/addyosmani/agent-skills,Production-grade web & software engineering skills for AI coding agents,npx skills add addyosmani/agent-skills
+37,ComposioHQ/awesome-claude-skills,Software Engineering & Architecture,SKILL.md Catalog,80627,Python,Unspecified,https://github.com/ComposioHQ/awesome-claude-skills,Large curated catalog of open Agent Skills & autonomous workflow templates,npx skills add ComposioHQ/awesome-claude-skills
+38,colbymchenry/codegraph,Software Engineering & Architecture,MCP Server,79182,TypeScript,MIT,https://github.com/colbymchenry/codegraph,Pre-indexed local code knowledge graph auto-synced on file changes for Antigravity & coding agents,npx -y @colbymchenry/codegraph
+39,gsd-build/get-shit-done,Software Engineering & Architecture,SKILL.md,64111,JavaScript,MIT,https://github.com/gsd-build/get-shit-done,"Lightweight meta-prompting, context engineering & spec-driven execution system",npx skills add gsd-build/get-shit-done
+40,bmad-code-org/BMAD-METHOD,Software Engineering & Architecture,SKILL.md,55905,Python,NOASSERTION,https://github.com/bmad-code-org/BMAD-METHOD,Breakthrough Method for Agile AI-Driven Development across full product lifecycle,npx skills add bmad-code-org/BMAD-METHOD
+41,sickn33/agentic-awesome-skills,Software Engineering & Architecture,SKILL.md + MCP Server,50565,Python,MIT,https://github.com/sickn33/agentic-awesome-skills,"3,000+ reusable agent skills with local catalog discovery, plan preview, CLI & MCP",npx skills add sickn33/agentic-awesome-skills
+42,wshobson/agents,Software Engineering & Architecture,Native Antigravity Plugin,43064,Python,MIT,https://github.com/wshobson/agents,"Cross-agent plugins, skills & commands with native Antigravity CLI generator and evals",git clone --depth 1 https://github.com/wshobson/agents.git
+43,vercel-labs/skills,Software Engineering & Architecture,CLI Engine,41408,TypeScript,MIT,https://github.com/vercel-labs/skills,Open Agent Skills CLI manager (`npx skills add ...`) compatible across coding agents,npm i -g skills  # or: npx skills add <owner/repo>
+44,mksglu/context-mode,Software Engineering & Architecture,MCP Server,34607,JavaScript,NOASSERTION,https://github.com/mksglu/context-mode,Local sandbox & SQLite FTS5 search keeping heavy tool outputs out of context (99% byte reduction),npx -y context-mode
+45,oraios/serena,Software Engineering & Architecture,MCP Server,31826,Python,NOASSERTION,https://github.com/oraios/serena,Semantic code retrieval & LSP-powered symbol editing MCP server for autonomous coding,uvx --from git+https://github.com/oraios/serena serena start-mcp-server
+46,gastownhall/beads,Software Engineering & Architecture,CLI Engine,29241,Go,MIT,https://github.com/gastownhall/beads,Persistent dependency-aware issue/memory graph upgrade for long-horizon coding agents,brew install steveyegge/beads/bd  # or: go install
+47,nextlevelbuilder/ui-ux-pro-max-skill,Anti-Slop Guardrails & Craft,SKILL.md,155982,Python,MIT,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill,"Design intelligence system eliminating generic layouts across web, mobile & dashboard UIs",npx skills add nextlevelbuilder/ui-ux-pro-max-skill
+48,pbakaus/impeccable,Anti-Slop Guardrails & Craft,SKILL.md,119027,Rust,Apache-2.0,https://github.com/pbakaus/impeccable,Design vocabulary & critique/audit workflow to catch and eliminate AI UI slop before shipping,npx skills add pbakaus/impeccable
+49,blader/humanizer,Anti-Slop Guardrails & Craft,SKILL.md,75041,Python,MIT,https://github.com/blader/humanizer,"Removes AI-generated prose tells, puffed-up phrasing & cliché patterns from copy and docs",npx skills add blader/humanizer
+50,heydamir/unslop,Anti-Slop Guardrails & Craft,SKILL.md,23614,JavaScript,CC-BY-4.0,https://github.com/heydamir/unslop,"Transforms vibecoded, generic AI-looking UI into intentionally designed interfaces",npx skills add heydamir/unslop
+51,Motionsites-AI/claude-skill,Anti-Slop Guardrails & Craft,SKILL.md,2720,Python,NOASSERTION,https://github.com/Motionsites-AI/claude-skill,"Cinematic, award-level landing page choreography & visual hierarchy skill",npx skills add Motionsites-AI/claude-skill
+52,Gesso-Build/skills,Anti-Slop Guardrails & Craft,SKILL.md,95,TypeScript,MIT,https://github.com/Gesso-Build/skills,"73 deterministic HTML/CSS slop guards, exact detectors & idempotent `/gesso-critique` auto-fixes",npx skills add Gesso-Build/skills
+53,ehmo/slopkit,Anti-Slop Guardrails & Craft,SKILL.md,116,Python,MIT,https://github.com/ehmo/slopkit,Dual anti-slop guardrails: cleans both shipped writing and agent conversation noise,npx skills add ehmo/slopkit
+54,astral-sh/ruff,Anti-Slop Guardrails & Craft,CLI Engine,51600,Rust,MIT,https://github.com/astral-sh/ruff,Ultra-fast Rust-based Python linter & formatter guardrail for CI and pre-commit hooks,pip install ruff  # or: brew install ruff
+55,biomejs/biome,Anti-Slop Guardrails & Craft,CLI Engine,26262,Rust,Apache-2.0,https://github.com/biomejs/biome,High-speed unified JS/TS/JSX/CSS/JSON linter & formatter guardrail,npm i -D @biomejs/biome
+56,semgrep/semgrep,Anti-Slop Guardrails & Craft,CLI Engine,18072,C,LGPL-2.1,https://github.com/semgrep/semgrep,Multi-language static analysis engine to catch security bugs and anti-patterns locally,pip install semgrep
+57,semgrep/mcp,Anti-Slop Guardrails & Craft,MCP Server,688,Python,MIT,https://github.com/semgrep/mcp,MCP server exposing Semgrep SAST vulnerability scanning directly to coding agents,uvx semgrep-mcp
+58,SnailSploit/Claude-Red,Anti-Slop Guardrails & Craft,SKILL.md,11710,Python,MIT,https://github.com/SnailSploit/Claude-Red,Structured offensive security & vulnerability auditing SKILL.md library for hardening apps,npx skills add SnailSploit/Claude-Red
+59,firecrawl/firecrawl,Browser & Web Scraping,CLI Engine,213052,TypeScript,AGPL-3.0,https://github.com/firecrawl/firecrawl,"Agent-ready web scraping, crawling, structured extraction & markdown conversion engine",npm i @mendable/firecrawl-js
+60,browser-use/browser-use,Browser & Web Scraping,CLI Engine,122361,Python,MIT,https://github.com/browser-use/browser-use,Autonomous AI browser agent infrastructure for complex multi-step web interaction,pip install browser-use
+61,unclecode/crawl4ai,Browser & Web Scraping,CLI Engine,88138,Python,Apache-2.0,https://github.com/unclecode/crawl4ai,Open-source async LLM-friendly web crawler & clean markdown/JSON extractor,pip install crawl4ai && crawl4ai-setup
+62,upstash/context7,Browser & Web Scraping,MCP Server,65661,TypeScript,MIT,https://github.com/upstash/context7,Live version-specific library & framework documentation MCP server (eliminates hallucinated APIs),npx -y @upstash/context7-mcp
+63,ChromeDevTools/chrome-devtools-mcp,Browser & Web Scraping,MCP Server,59848,TypeScript,Apache-2.0,https://github.com/ChromeDevTools/chrome-devtools-mcp,"Official Chrome DevTools MCP server for live DOM, console logs, network & performance tracing",npx -y chrome-devtools-mcp@latest
+64,vercel-labs/agent-browser,Browser & Web Scraping,CLI Engine,54663,Rust,Apache-2.0,https://github.com/vercel-labs/agent-browser,Fast headless browser automation CLI built specifically for AI coding agents,npm i -g agent-browser
+65,microsoft/playwright-mcp,Browser & Web Scraping,MCP Server,40318,TypeScript,Apache-2.0,https://github.com/microsoft/playwright-mcp,Official Microsoft Playwright MCP server using structured accessibility snapshots,npx -y @playwright/mcp@latest
+66,browserbase/stagehand,Browser & Web Scraping,CLI Engine,26183,TypeScript,MIT,https://github.com/browserbase/stagehand,AI-native browser automation & structured extraction SDK combining code and natural language,npm i @browserbasehq/stagehand
+67,apify/apify-mcp-server,Browser & Web Scraping,MCP Server,18470,TypeScript,MIT,https://github.com/apify/apify-mcp-server,Official Apify MCP server connecting agents to thousands of web scrapers & actors,npx -y @apify/actors-mcp-server
+68,firecrawl/firecrawl-mcp-server,Browser & Web Scraping,MCP Server,7952,JavaScript,MIT,https://github.com/firecrawl/firecrawl-mcp-server,"Official Firecrawl MCP server for real-time search, scrape, crawl, map & extract",npx -y firecrawl-mcp
+69,SawyerHood/dev-browser,Browser & Web Scraping,SKILL.md,6766,TypeScript,MIT,https://github.com/SawyerHood/dev-browser,"Agent skill enabling stateful, persistent interactive web browser sessions",npx skills add SawyerHood/dev-browser
+70,exa-labs/exa-mcp-server,Browser & Web Scraping,MCP Server,5281,TypeScript,MIT,https://github.com/exa-labs/exa-mcp-server,"Neural web search, deep research & live content retrieval MCP server",npx -y exa-mcp-server
+71,microsoft/playwright,"Debugging, Testing & Cloud Deploy",CLI Engine,101347,TypeScript,Apache-2.0,https://github.com/microsoft/playwright,"Cross-browser E2E test runner, trace viewer, screenshot diffing & network interception",npm init playwright@latest
+72,modelcontextprotocol/servers,"Debugging, Testing & Cloud Deploy",MCP Server,92360,TypeScript,NOASSERTION,https://github.com/modelcontextprotocol/servers,"Official MCP reference servers: filesystem, git, fetch, memory & sequential-thinking",npx -y @modelcontextprotocol/server-sequential-thinking
+73,vercel-labs/agent-skills,"Debugging, Testing & Cloud Deploy",SKILL.md,35179,JavaScript,Unspecified,https://github.com/vercel-labs/agent-skills,"Official Vercel React, Next.js performance, composition & deployment best-practice skills",npx skills add vercel-labs/agent-skills
+74,github/github-mcp-server,"Debugging, Testing & Cloud Deploy",MCP Server,34852,Go,MIT,https://github.com/github/github-mcp-server,"Official GitHub MCP server for PR reviews, Actions CI debugging, issues & releases",docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server
+75,vitest-dev/vitest,"Debugging, Testing & Cloud Deploy",CLI Engine,17549,TypeScript,MIT,https://github.com/vitest-dev/vitest,"Fast Vite-native unit, component & snapshot test runner with watch/JSON reporters",npm i -D vitest
+76,googleapis/mcp-toolbox,"Debugging, Testing & Cloud Deploy",MCP Server,17017,Go,Apache-2.0,https://github.com/googleapis/mcp-toolbox,"Official Google MCP Toolbox for Cloud SQL, AlloyDB, Spanner, BigQuery & PostgreSQL",brew install mcp-toolbox  # or download binary from GitHub Releases
+77,vercel/vercel,"Debugging, Testing & Cloud Deploy",CLI Engine,16695,TypeScript,Apache-2.0,https://github.com/vercel/vercel,"Official Vercel CLI for automated preview URLs, env sync & zero-downtime production deploys",npm i -g vercel
+78,firebase/firebase-tools,"Debugging, Testing & Cloud Deploy",CLI Engine,4496,TypeScript,MIT,https://github.com/firebase/firebase-tools,"Official Firebase & GCP CLI for App Hosting, Cloud Functions, Firestore & local emulators",npm i -g firebase-tools
+79,docker/mcp-gateway,"Debugging, Testing & Cloud Deploy",MCP Server,1655,Go,MIT,https://github.com/docker/mcp-gateway,"Official Docker MCP Gateway for sandboxed, containerized MCP server orchestration",docker mcp --help  # Docker Desktop / CLI plugin
+80,hashicorp/terraform-mcp-server,"Debugging, Testing & Cloud Deploy",MCP Server,1563,Go,MPL-2.0,https://github.com/hashicorp/terraform-mcp-server,Official HashiCorp Terraform MCP server for GCP & multi-cloud Infrastructure as Code,docker run -i --rm hashicorp/terraform-mcp-server
+81,getsentry/toolkit,"Debugging, Testing & Cloud Deploy",MCP Server,977,TypeScript,NOASSERTION,https://github.com/getsentry/toolkit,Official Sentry agentic toolkit & MCP integration for live error triage & root-cause debugging,npx -y @sentry/mcp-server@latest
+82,googleapis/gcloud-mcp,"Debugging, Testing & Cloud Deploy",MCP Server,959,TypeScript,Apache-2.0,https://github.com/googleapis/gcloud-mcp,Official Google Cloud `gcloud` MCP server for autonomous GCP operations & IAM/compute management,npx -y @google-cloud/gcloud-mcp
+83,vercel/next-devtools-mcp,"Debugging, Testing & Cloud Deploy",MCP Server,835,TypeScript,MIT,https://github.com/vercel/next-devtools-mcp,"Official Next.js DevTools MCP server exposing live build errors, routes & runtime diagnostics",npx -y next-devtools-mcp@latest
+84,GoogleCloudPlatform/cloud-run-mcp,"Debugging, Testing & Cloud Deploy",MCP Server,641,JavaScript,Apache-2.0,https://github.com/GoogleCloudPlatform/cloud-run-mcp,Official GCP Cloud Run MCP server for one-shot container builds & serverless deployments,npx -y @google-cloud/cloud-run-mcp
+85,GoogleCloudPlatform/gke-mcp,"Debugging, Testing & Cloud Deploy",MCP Server,170,Go,Apache-2.0,https://github.com/GoogleCloudPlatform/gke-mcp,"Official Google Kubernetes Engine (GKE) MCP server for cluster inspection, logs & rollouts",go install github.com/GoogleCloudPlatform/gke-mcp@latest
+86,kajisho5/ffmpeg-skill,Video Editing & Motion Graphics,SKILL.md + MCP,12383,Python,MIT,https://github.com/kajisho5/ffmpeg-skill,"Local video editor for coding agents: 41+ FFmpeg tools with machine-readable contract and MCP server. Cut, captions, reframe, loudness, platform exports.",git clone https://github.com/kajisho5/ffmpeg-skill.git
+87,n8n-io/nod,Autonomous SWE & Personal Agents,App + SKILL.md,4955,TypeScript,Apache-2.0,https://github.com/n8n-io/nod,"Open-source personal agent with its own computer by n8n (chases invoices, preps calls, cancels trials) + create-nod-app connector builder skill.",git clone https://github.com/n8n-io/nod.git
+88,NiazMorshed2007/reanimate,Video Editing & Motion Graphics,SKILL.md,2875,Python,MIT,https://github.com/NiazMorshed2007/reanimate,"Reverse-engineer any reference animation frame by frame, extract timing deltas, and verify your recreation moves identically.",git clone https://github.com/NiazMorshed2007/reanimate.git
+89,LottieFiles/motion-design-skill,Video Editing & Motion Graphics,SKILL.md,3931,Markdown,MIT,https://github.com/LottieFiles/motion-design-skill,"Universal motion design principles for AI agents: timing, easing curves, choreography, and Disney animation principles.",git clone https://github.com/LottieFiles/motion-design-skill.git
+90,alexgreensh/anidoodle,Video Editing & Motion Graphics,SKILL.md,2394,TypeScript,MIT,https://github.com/alexgreensh/anidoodle,"Art and animation written as code: deterministic illustrations, doodles, looping animations, interactive web art, and scored films.",git clone https://github.com/alexgreensh/anidoodle.git
+91,Leonxlnx/cinetic,Video Editing & Motion Graphics,SKILL.md,1536,TypeScript,MIT,https://github.com/Leonxlnx/cinetic,"Cinematic SaaS launch films, product teasers, and motion design from code directed by your coding agent.",git clone https://github.com/Leonxlnx/cinetic.git
+92,Tejashmakwana/motionmaxxing,Video Editing & Motion Graphics,SKILL.md,1921,TypeScript,MIT,https://github.com/Tejashmakwana/motionmaxxing,"Looksmaxxing for motion graphics: audits layout, composition, typography, and keyframes to eliminate AI video slop.",git clone https://github.com/Tejashmakwana/motionmaxxing.git
+93,EL4CTEO/blender-skills,Video Editing & Motion Graphics,SKILL.md,3396,Python,MIT,https://github.com/EL4CTEO/blender-skills,"28 professional Blender 5.3 workflow Agent Skills: modeling, UVs, PBR, baking, Geometry Nodes, rigging, animation, rendering, and export.",git clone https://github.com/EL4CTEO/blender-skills.git
+94,Alchemist0823/three.quarks,Video Editing & Motion Graphics,Library,2100,TypeScript,MIT,https://github.com/Alchemist0823/three.quarks,"High-performance 3D particle VFX engine (sparks, smoke, fire) for Three.js scenes.",git clone https://github.com/Alchemist0823/three.quarks.git
+95,pmndrs/react-postprocessing,Video Editing & Motion Graphics,Library,3900,TypeScript,MIT,https://github.com/pmndrs/react-postprocessing,"Cinematic post-processing effects (bloom, depth-of-field, chromatic aberration) for React Three Fiber.",git clone https://github.com/pmndrs/react-postprocessing.git
+96,cocopon/tweakpane,Video Editing & Motion Graphics,Library,4900,TypeScript,MIT,https://github.com/cocopon/tweakpane,"Compact live-slider GUI panel for real-time parameter tuning of animations, shaders, and 3D scenes.",git clone https://github.com/cocopon/tweakpane.git
+97,WordPress/openverse,Video Editing & Motion Graphics,API / Tool,1400,Python,MIT,https://github.com/WordPress/openverse,"Open-licensed audio, music, and image search engine with verified Creative Commons license attribution.",git clone https://github.com/WordPress/openverse.git
+98,librosa/librosa,Video Editing & Motion Graphics,Library,7600,Python,ISC,https://github.com/librosa/librosa,Python audio analysis & music beat-tracking library for beat-synced video cuts and motion choreography.,git clone https://github.com/librosa/librosa.git
+99,m-bain/whisperX,Video Editing & Motion Graphics,CLI / Library,15000,Python,BSD-4-Clause,https://github.com/m-bain/whisperX,Fast automatic speech recognition with accurate word-level timestamp alignment and speaker diarization.,git clone https://github.com/m-bain/whisperX.git
+100,ibelick/ui-skills,UI/UX Design & Anti-Slop,SKILL.md,11558,TypeScript,MIT,https://github.com/ibelick/ui-skills,"Curated skills for Design Engineers plus real-world DESIGN.md benchmarks (Vercel, Clerk, Mintlify, Nuxt, Oxide, etc.).",git clone https://github.com/ibelick/ui-skills.git
+101,Dammyjay93/interface-design,UI/UX Design & Anti-Slop,SKILL.md,6061,Markdown,MIT,https://github.com/Dammyjay93/interface-design,"Design engineering craft, system memory, and consistent UI enforcement for coding agents.",git clone https://github.com/Dammyjay93/interface-design.git
+102,uizze/uizze,UI/UX Design & Anti-Slop,SKILL.md,1200,Markdown,MIT,https://github.com/uizze/uizze,"Free MIT UI design skills (anti-ui-slop, image-to-ui, ui-design, ui-radar, uizze-ui) for local UI craft without requiring paid MCP.",git clone https://github.com/uizze/uizze.git
+103,erkamyaman/unslop-anything,UI/UX Design & Anti-Slop,SKILL.md + CLI,692,JavaScript,MIT,https://github.com/erkamyaman/unslop-anything,Local zero-network deterministic detector checking 33 AI-slop UI/UX patterns across mobile & web apps.,git clone https://github.com/erkamyaman/unslop-anything.git

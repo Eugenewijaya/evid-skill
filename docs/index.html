@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>Evid Studio — Animated Zero-Slop Super-Master Orchestrator</title>
+  <meta name="description" content="evid-skill v2.0.0: 103 verified GitHub repositories, 22 bundled Agent Skills, 7 free MCP profiles, 4 security templates, and a 33-rule local UI anti-slop detector.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#171412"/>
+          <rect x="11" y="15" width="42" height="34" rx="5" stroke="#F5EFE6" stroke-width="4"/>
+          <path d="M11 25H53" stroke="#F5EFE6" stroke-width="4"/>
+          <path d="M22 15L17 25M35 15L30 25M48 15L43 25" stroke="#E04F26" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="32" cy="37" r="6" fill="#E04F26"/>
+        </svg>
+        <span class="brand-name">Evid Studio</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#workshop">Physics Lab</a>
+        <a href="#catalog">103 Repos</a>
+        <a href="#pipeline">Plan to Deploy</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#install">Setup Machine</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#workshop">Physics Lab</a>
+      <a href="#catalog">103 Repos</a>
+      <a href="#pipeline">Plan to Deploy</a>
+      <a href="#install">Setup Machine</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-label="Evid Studio hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="line-clip"><span>Direct, animate, and</span></span>
+            <span class="line-clip"><span>ship <em class="title-accent">without slop.</em></span></span>
+          </h1>
+          <p class="hero-sub">
+            One zero-cost orchestrator connecting 103 verified GitHub repositories, 23 bundled Agent Skills, cartoon-grade motion rules, and a 33-pattern local UI auditor.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#install">
+              <span>Install on Machine</span>
+              <span class="btn-arrow-chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </a>
+            <button type="button" class="btn btn-secondary" id="directorCueBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"/>
+              </svg>
+              <span>Action Take</span>
+            </button>
+          </div>
+
+          <dl class="hero-facts" aria-label="Verified repository metrics">
+            <div class="fact-item">
+              <dt>Verified repos</dt>
+              <dd id="factRepos">103</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Bundled skills</dt>
+              <dd>23</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Local slop rules</dt>
+              <dd>33</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Default cost</dt>
+              <dd>Rp 0</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="director-stage" id="directorStage">
+          <div class="ghost-word" aria-hidden="true">EVID</div>
+          <canvas id="celCanvas" class="cel-canvas" aria-hidden="true"></canvas>
+
+          <div class="director-figure-wrap" id="directorFigureWrap">
+            <button type="button" class="mascot-trigger" id="mascotTrigger" aria-label="Play Director Yuki clapperboard bounce animation">
+              <img
+                src="./assets/mascot-director.webp"
+                alt="Cel-shaded cartoon animation director character Yuki holding an Evid Studio clapperboard and glowing paintbrush"
+                class="mascot-director"
+                width="717"
+                height="1097"
+              >
+            </button>
+          </div>
+
+          <div class="director-slate" role="region" aria-live="polite" aria-label="Active production scene">
+            <div class="slate-meta">
+              <span class="slate-take" id="slateTake">SCENE 01 / TAKE 01</span>
+              <span class="slate-stack" id="slateStack">unslop-anything + impeccable</span>
+            </div>
+            <p class="slate-quote" id="slateQuote">Zero purple gradients. Run detect.js locally and verify every viewport before shipping.</p>
+            <div class="scene-switcher" role="tablist" aria-label="Switch cartoon studio scene">
+              <button type="button" class="scene-btn is-active" role="tab" aria-selected="true" data-scene="0">01 UI Taste</button>
+              <button type="button" class="scene-btn" role="tab" aria-selected="false" data-scene="1">02 Motion</button>
+              <button type="button" class="scene-btn" role="tab" aria-selected="false" data-scene="2">03 Security</button>
+              <button type="button" class="scene-btn" role="tab" aria-selected="false" data-scene="3">04 Setup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workshop section-pad" id="workshop" aria-labelledby="workshop-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="workshop-heading">Disney squash-and-stretch physics in live code</h2>
+          <p class="section-lead">
+            Motion rules from <code>LottieFiles/motion-design-skill</code> and <code>motionmaxxing</code> wired directly into CSS cubic-bezier curves. Pick an easing archetype and watch Buddy jump across the studio arc.
+          </p>
+        </div>
+
+        <div class="workshop-split">
+          <div class="buddy-arena" id="buddyArena">
+            <svg class="motion-arc-svg" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+              <path id="arenaGuidePath" d="M 55 170 Q 300 25 535 170" fill="none" stroke="rgba(17,19,28,0.16)" stroke-width="2" stroke-dasharray="6 7"/>
+              <circle cx="55" cy="170" r="5" fill="#11131C" opacity="0.35"/>
+              <circle cx="535" cy="170" r="5" fill="#C73B16"/>
+            </svg>
+
+            <div class="buddy-shadow" id="buddyShadow" aria-hidden="true"></div>
+            <button type="button" class="buddy-actor" id="buddyActor" aria-label="Trigger companion character jump animation">
+              <img
+                src="./assets/mascot-buddy.webp"
+                alt="Cel-shaded cartoon cinema projector companion robot holding a blueprint scroll"
+                width="482"
+                height="602"
+              >
+            </button>
+
+            <div class="arena-hud">
+              <span class="mono-badge" id="curveBadge">cubic-bezier(0.22, 1.24, 0.36, 1)</span>
+              <span class="mono-badge" id="durBadge">580 ms</span>
+            </div>
+          </div>
+
+          <div class="physics-controls">
+            <div class="control-group">
+              <span class="control-label">Motion Personality Archetype</span>
+              <div class="archetype-list" role="radiogroup" aria-label="Select animation easing personality">
+                <button type="button" class="arch-btn is-selected" data-arch="playful" aria-pressed="true">
+                  <span class="arch-title">Playful Overshoot</span>
+                  <span class="arch-desc">cubic-bezier(0.22, 1.24, 0.36, 1) · bouncy character arc</span>
+                </button>
+                <button type="button" class="arch-btn" data-arch="premium" aria-pressed="false">
+                  <span class="arch-title">Studio Quint</span>
+                  <span class="arch-desc">cubic-bezier(0.22, 1, 0.36, 1) · editorial settle</span>
+                </button>
+                <button type="button" class="arch-btn" data-arch="energetic" aria-pressed="false">
+                  <span class="arch-title">Energetic Snap</span>
+                  <span class="arch-desc">cubic-bezier(0.16, 1, 0.3, 1) · crisp launch film</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="curve-preview-row">
+              <svg class="curve-graph" id="curveGraph" viewBox="0 0 120 120" aria-label="Cubic-bezier easing curve graph">
+                <rect x="10" y="10" width="100" height="100" rx="6" fill="#E7ECF4" stroke="rgba(17,19,28,0.14)"/>
+                <line x1="10" y1="110" x2="110" y2="10" stroke="rgba(17,19,28,0.15)" stroke-dasharray="3 3"/>
+                <line id="handleLine1" x1="10" y1="110" x2="44" y2="10" stroke="#C73B16" stroke-width="1.2" opacity="0.6"/>
+                <line id="handleLine2" x1="110" y1="10" x2="74" y2="10" stroke="#11131C" stroke-width="1.2" opacity="0.45"/>
+                <path id="curvePath" d="M 10 110 C 44 -46, 74 46, 110 10" fill="none" stroke="#C73B16" stroke-width="3" stroke-linecap="round"/>
+                <circle id="handleDot1" cx="44" cy="-46" r="3.5" fill="#C73B16"/>
+                <circle id="handleDot2" cx="74" cy="46" r="3.5" fill="#11131C"/>
+              </svg>
+
+              <div class="slider-stack">
+                <label class="range-label" for="durationSlider">
+                  <span>Choreography Duration</span>
+                  <strong id="durationReadout">580 ms</strong>
+                </label>
+                <input id="durationSlider" type="range" min="240" max="1100" step="20" value="580">
+                <button type="button" class="btn btn-primary btn-full" id="jumpTriggerBtn">
+                  Play Squash &amp; Stretch Hop
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="install-stage section-pad" id="install" aria-labelledby="install-heading">
+      <div class="container">
+        <div class="install-layout">
+          <div class="install-copy">
+            <h2 id="install-heading">One command turns any device into Super-Master</h2>
+            <p class="install-sub">
+              Clones the verified suite, installs all 23 skills across Antigravity, Claude Code, Cursor, and Codex, deploys 7 free MCP profiles without touching existing credentials, and runs <code>doctor.py</code> automatically.
+            </p>
+
+            <div class="install-list" aria-label="Included setup targets">
+              <div class="install-list-row">
+                <span class="install-key">Skills</span>
+                <span class="install-val">23 ready skills → <code>~/.agents/skills</code> &amp; <code>~/.gemini/antigravity/skills</code></span>
+              </div>
+              <div class="install-list-row">
+                <span class="install-key">MCP</span>
+                <span class="install-val">7 zero-cost profiles including <code>ffmpeg-skill</code>, Playwright &amp; Context7</span>
+              </div>
+              <div class="install-list-row">
+                <span class="install-key">Security</span>
+                <span class="install-val">4 pre-launch Vibe Coder docs → <code>~/.antigravity-templates/security</code></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="terminal-box" role="region" aria-label="Cross-platform installer command">
+            <div class="terminal-top">
+              <div class="os-tabs" role="tablist" aria-label="Choose operating system">
+                <button type="button" class="os-tab is-active" role="tab" aria-selected="true" data-os="unix">macOS / Linux</button>
+                <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="win">Windows</button>
+                <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="doctor">Verify QA</button>
+              </div>
+              <button type="button" class="copy-btn" id="copyInstallBtn">Copy</button>
+            </div>
+            <pre class="terminal-code"><code id="installCodeBlock">git clone https://github.com/Eugenewijaya/evid-skill.git &amp;&amp; bash evid-skill/scripts/install.sh</code></pre>
+            <div class="terminal-status" id="installStatus" aria-live="polite">Preserves existing ~/.gemini/antigravity/mcp_config.json if present.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog section-pad" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 id="catalog-heading">103 verified repositories across 8 engineering pillars</h2>
+            <p class="section-lead">
+              Live searchable index loaded directly from <code>catalog/repos-master.json</code>. Zero duplicates, dead links purged, paid MCPs skipped by default.
+            </p>
+          </div>
+          <div class="search-box">
+            <label class="sr-only" for="repoSearch">Search repositories, skills, or tools</label>
+            <input id="repoSearch" type="search" placeholder="Search ffmpeg, stitch, unslop, remotion, playwright..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="pillar-bar" id="pillarBar" role="toolbar" aria-label="Filter repositories by pillar"></div>
+
+        <div class="catalog-meta-row">
+          <p class="catalog-count" id="catalogCount" aria-live="polite">Loading verified catalog...</p>
+          <button type="button" class="text-action-btn" id="resetFiltersBtn" hidden>Reset filters</button>
+        </div>
+
+        <div class="repo-table-wrap">
+          <div id="catalogStatus" class="catalog-state" hidden></div>
+          <ul class="repo-list" id="repoList"></ul>
+        </div>
+
+        <div class="catalog-footer">
+          <button type="button" class="btn btn-secondary" id="toggleAllReposBtn" hidden>Show all 103 repositories</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pipeline section-pad" id="pipeline" aria-labelledby="pipeline-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="pipeline-heading">Built from plan to deploy with our own skills</h2>
+          <p class="section-lead">
+            Every artifact behind this GitHub Pages showcase is committed and auditable in the repository.
+          </p>
+        </div>
+
+        <ol class="pipeline-steps">
+          <li>
+            <h3>1. Architecture Spec</h3>
+            <p>Scoped goals, non-goals, and verification commands written upfront in <a href="https://github.com/Eugenewijaya/evid-skill/blob/main/docs/SPEC-GITHUB-PAGES.md" target="_blank" rel="noopener noreferrer">SPEC-GITHUB-PAGES.md</a> using <code>autonomous-swe-architect</code>.</p>
+          </li>
+          <li>
+            <h3>2. 4 Security Docs</h3>
+            <p>Tailored threat model, strict CSP (zero inline JS), XSS-safe DOM rendering, and launch gate in <a href="https://github.com/Eugenewijaya/evid-skill/tree/main/docs/security" target="_blank" rel="noopener noreferrer">docs/security/</a> via <code>vibe-security-docs</code>.</p>
+          </li>
+          <li>
+            <h3>3. Cartoon Cutouts &amp; Physics</h3>
+            <p>Original cel-shaded transparent WebP mascots paired with <code>motion-design-skill</code> squash-and-stretch arcs and pointer parallax from <code>motionsites-web-builder</code>.</p>
+          </li>
+          <li>
+            <h3>4. 33-Rule Anti-Slop Scan</h3>
+            <p>Audited locally with <code>unslop-anything/scripts/detect.js</code> and <code>impeccable detect</code> for zero purple slop, valid landmarks, and reduced-motion safety.</p>
+          </li>
+          <li>
+            <h3>5. Playwright QA &amp; Pages CI</h3>
+            <p>Verified in headless Chrome across desktop and 375px mobile viewports before automated deployment via <code>.github/workflows/deploy-pages.yml</code>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Evid Studio</strong>
+        <p class="footer-note">MIT Open Source · Rp 0 Free Forever Stack · Built with verified local tools</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Eugenewijaya/evid-skill" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://github.com/Eugenewijaya/evid-skill/blob/main/catalog/repos-master.json" target="_blank" rel="noopener noreferrer">103-Repo JSON</a>
+        <a href="https://github.com/Eugenewijaya/evid-skill/tree/main/docs/security" target="_blank" rel="noopener noreferrer">Security Docs</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

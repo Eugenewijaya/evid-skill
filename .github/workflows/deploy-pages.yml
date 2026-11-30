@@ -1,0 +1,52 @@
+name: Deploy Evid Studio GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - "catalog/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  verify-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run evid-skill deterministic doctor
+        run: python3 scripts/doctor.py
+
+      - name: Setup Node for anti-slop scan
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run 33-pattern unslop-anything check on docs/
+        run: node skills/unslop-anything/scripts/detect.js docs/ --platform web --fail-on critical
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload docs/ artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
