@@ -1,11 +1,11 @@
 ---
 name: evid-skill
-description: "Super-Master Zero-Shot Skill Orchestrator (/evidskill & /evid-skill) unifying 105+ Verified Repos & 28 Bundled Agent Skills for Google Antigravity IDE. Single-call superpower: automatically detects context, self-heals & auto-connects local engines (claude-video-effects, motlab, ffmpeg-skill, unslop-anything), ALWAYS prompts an interactive Video Style Picker before any video creation/editing task, and chains specialized skills end-to-end across Video/Animation/3D (claude-video-effects 56 face-tracked FX, motlab, motlab-assets, motlab-styles, animation-motion-skills, video-editor-studio, Blender 5.3, Remotion, FFmpeg), UI Design & Anti-Slop (unslop-anything, impeccable, ui-skills, interface-design, uizze, stitch-skills, motionsites), Autonomous SWE, 4 Vibe Security Docs, n8n Nod, Browser Research, and Vercel/GCP Deploy — 100% Free (Rp 0) by default. Use immediately whenever the user types /evidskill, /evid-skill, or asks for multi-skill orchestration."
+description: "Super-Master Zero-Shot Skill Orchestrator (/evidskill & /evid-skill) unifying 118+ Verified Repos & 30 Bundled Agent Skills for Google Antigravity IDE. Single-call superpower: automatically detects context, self-heals & auto-connects local engines (claude-video-effects, remotion-cinematic-skill, higgsfield-creative-agency, motlab, ffmpeg-skill, unslop-anything, vision-control), ALWAYS prompts an interactive Video Style Picker before any video creation/editing task, melihat layar PC, membuka browser, membaca UI/Accessibility Tree, dan mengontrol desktop Windows (playwright, mcp-playwright-extra, desktop-commander, OmniParser CPU/ONNX, browser-use, skyvern, stagehand, open-interpreter, self-operating-computer, cua, UI-TARS-desktop), and chains specialized skills end-to-end across Video/Animation/3D/Creative Agency, UI Design & Anti-Slop, Autonomous SWE, 4 Vibe Security Docs, n8n Nod, Browser Research, and Vercel/GCP Deploy — 100% Free (Rp 0) by default. Use immediately whenever the user types /evidskill, /evid-skill, asks for multi-skill orchestration, screen/UI vision, browser automation, or Windows desktop control."
 ---
 
-# `/evidskill` — evid-skill v2.1.0 Super-Master Auto-Connect Orchestrator
+# `/evidskill` — evid-skill v2.2.0 Super-Master Auto-Connect Orchestrator
 
-One-call Super-Master orchestrator uniting **105+ verified open-source repositories**, **28 bundled Agent Skills**, **7 free MCP configs/profiles**, **4 pre-launch security document templates**, a **local 33-pattern AI-slop UI detector**, and **auto-connected video engines (`claude-video-effects` + `motlab` + `ffmpeg-skill`)**.
+One-call Super-Master orchestrator uniting **118+ verified open-source repositories**, **30 bundled Agent Skills**, **8 free MCP configs/profiles**, **4 pre-launch security document templates**, a **local 33-pattern AI-slop UI detector**, **auto-connected video & creative agency engines (`claude-video-effects`, `remotion-cinematic-skill`, `higgsfield-creative-agency`, `motlab`, `ffmpeg-skill`)**, and **Vision, Browser & Desktop OS Control (`playwright`, `mcp-playwright-extra`, `desktop-commander`, `OmniParser`)**.
 
 ---
 
@@ -46,11 +46,12 @@ Silently verify and connect any required local engine for the active domain — 
 
 | Domain | Bundled Skills | Auto-Connected Integration & Guardrails |
 |---|---|---|
-| **Video, Effects, Motion & 3D Studio** | `claude-video-effects`, `motlab`, `motlab-assets`, `motlab-styles`, `video-editor-studio`, `animation-motion-skills`, `blender-skills`, `remotion-skills`, `ffmpeg-skill` | Mandatory Style Picker → auto-setup `claude-video-effects` (56 face-tracked FX + `words.py`) + `motlab` WebCodecs canvas engine + `reanimate`/`motion-design`/`anidoodle`/`cinetic`/`motionmaxxing` + 28 Blender 5.3 workflows + 14 Remotion skills + 41+ FFmpeg tools (`-14 LUFS`, captions, safe-zone QA) |
+| **Video, Effects, Motion & 3D Studio** | `claude-video-effects`, `remotion-cinematic-skill`, `higgsfield-creative-agency`, `motlab`, `motlab-assets`, `motlab-styles`, `video-editor-studio`, `animation-motion-skills`, `blender-skills`, `remotion-skills`, `ffmpeg-skill` | Mandatory Style Picker → auto-setup `claude-video-effects` (56 face-tracked FX + `words.py`) + `remotion-cinematic-skill` (8 kinetic product scene templates) + `higgsfield-creative-agency` (8 creative agency sub-skills & brand memory) + `motlab` WebCodecs canvas engine + `reanimate`/`motion-design`/`anidoodle`/`cinetic`/`motionmaxxing` + 28 Blender 5.3 workflows + 14 Remotion skills + 41+ FFmpeg tools (`-14 LUFS`, captions, safe-zone QA) |
 | **UI Design Taste & Anti-Slop** | `anti-slop-guardrails`, `unslop-anything`, `impeccable`, `interface-design`, `ui-skills`, `uizze-*`, `stitch-skills`, `web-design-inspiration`, `motionsites-web-builder` | 33-pattern local `detect.js`, Google Stitch 16 skills, curated `DESIGN.md` benchmarks, MotionSites/Godly/Land-book/FontInLogo references |
 | **Security & Pre-Launch Audit** | `vibe-security-docs` | `SECURITY-REQUIREMENTS.md`, `THREAT-MODEL.md`, `SECURITY-ARCHITECTURE.md`, `SECURITY-CHECKLIST.md` + Semgrep/audit gates |
 | **Autonomous SWE & Personal Agents** | `autonomous-swe-architect`, `n8n-nod` | Spec-driven dev, AST codegraph, TDD, `n8n-io/nod` personal agent & `create-nod-app` connectors |
 | **Browser Research & Cloud Deploy** | `browser-research-agent`, `deploy-vercel-gcp` | Playwright MCP, Chrome DevTools MCP, Context7, Vercel CLI, GCP/Cloud Run/Firebase |
+| **Vision, Browser & Desktop Control** | `evid-skill` (`~/.evid-skill/vision-control`) | `playwright` MCP, `mcp-playwright-extra` MCP, `desktop-commander` MCP, `OmniParser` (CPU/ONNX), `browser-use`, `skyvern`, `stagehand`, `open-interpreter`, `self-operating-computer`, `cua`, `UI-TARS-desktop` |
 
 ### 5. Verification Gate & Concise Report
 - **Video QA:** Always inspect still check-frames (`fx.py --still` or `ffmpeg` contact sheet) before final handoff — verify no text covers faces, no clipped captions, and audio meets `-14 LUFS` / `-1.5 dBTP`.
@@ -58,3 +59,23 @@ Silently verify and connect any required local engine for the active domain — 
 - **Rp 0 Default:** Never require paid MCPs or paid APIs when free local open-source tools exist.
 - **Security Before Launch:** Scaffold & verify all 4 security docs from `templates/security/` before any production deployment.
 - **Final Handoff:** Conclude with a concise list of the exact skills chained and output file paths.
+
+---
+
+## Modul Vision, Browser & Desktop Control
+
+Saat `evid` aktif dan tugas melibatkan pengecekan visual UI, navigasi browser, atau kontrol aplikasi desktop Windows, aktifkan seluruh layer berikut secara terkoordinasi:
+
+1. **Browser Layer (Prioritas Utama Web):**
+   - Panggil MCP `playwright` (`browser_navigate`, `browser_snapshot`, `browser_take_screenshot`, `browser_click`) atau `mcp-playwright-extra` untuk inspeksi web cepat dan pembacaan console.
+   - Jika halaman membutuhkan navigasi otonom kompleks atau visual scraping, panggil `browser-use` / `skyvern` / `stagehand` dari environment lokal.
+
+2. **Desktop & OS Layer (Kontrol Layar Laptop):**
+   - Panggil MCP `desktop-commander` untuk mengelola proses aplikasi Windows, file sistem, dan eksekusi skrip.
+   - Untuk kontrol GUI lintas aplikasi desktop, gunakan `open-interpreter --os`, `self-operating-computer`, `cua`, atau `UI-TARS-desktop`.
+
+3. **Visual Screen Parser (Presisi Koordinat):**
+   - Jika elemen di layar laptop tidak terbaca oleh Accessibility Tree, jalankan `OmniParser` pada screenshot layar aktif untuk memetakan koordinat `[x, y]` tombol/ikon sebelum melakukan aksi klik.
+
+4. **Siklus Wajib:** Selalu jalankan **Observe (Screenshot/Snapshot) -> Parse -> Act -> Verify (Screenshot Ulang)** sebelum melaporkan hasil akhir.
+

@@ -45,6 +45,16 @@
       "command": "uvx",
       "args": ["semgrep-mcp"],
       "description": "Free OSS SAST security scanning MCP (semgrep/mcp)"
+    },
+    "desktop-commander": {
+      "command": "npx",
+      "args": ["-y", "@wonderwhy-er/desktop-commander@latest"],
+      "description": "Desktop OS window/process management, terminal & filesystem control (wonderwhy-er/DesktopCommanderMCP)"
+    },
+    "mcp-playwright-extra": {
+      "command": "npx",
+      "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "description": "Extended Playwright browser inspection & UI testing MCP (executeautomation/mcp-playwright)"
     }
   }
 }
