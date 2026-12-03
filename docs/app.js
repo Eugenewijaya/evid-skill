@@ -1,347 +1,605 @@
 (() => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  document.documentElement.classList.add("js");
 
-  // 1. Mobile drawer toggle
+  // 1. Force-Reactive Vector Particle Field + Click Shockwave Canvas (60fps)
+  const canvas = document.getElementById("kineticCanvas");
+  const ctx = canvas ? canvas.getContext("2d") : null;
+  const shockwaves = [];
+  let pointerX = -999;
+  let pointerY = -999;
+  let smoothPX = -999;
+  let smoothPY = -999;
+  let canvasW = 0;
+  let canvasH = 0;
+  let particles = [];
+  let canvasRaf = 0;
+
+  function spawnShockwave(x, y, color = "#FF3D1F") {
+    if (prefersReducedMotion) return;
+    shockwaves.push({ x, y, r: 8, maxR: 260, alpha: 0.9, color });
+  }
+
+  function initCanvas() {
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvasW = window.innerWidth;
+    canvasH = window.innerHeight;
+    canvas.width = Math.floor(canvasW * dpr);
+    canvas.height = Math.floor(canvasH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const spacing = canvasW < 768 ? 78 : 64;
+    particles = [];
+    for (let y = spacing * 0.5; y < canvasH; y += spacing) {
+      for (let x = spacing * 0.5; x < canvasW; x += spacing) {
+        particles.push({
+          ox: x,
+          oy: y,
+          x,
+          y,
+          vx: 0,
+          vy: 0,
+          phase: (x * 0.015 + y * 0.015) % (Math.PI * 2)
+        });
+      }
+    }
+  }
+
+  function drawCanvas(now) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvasW, canvasH);
+    const t = now * 0.0012;
+
+    if (smoothPX < -500 && pointerX > -500) {
+      smoothPX = pointerX;
+      smoothPY = pointerY;
+    } else if (pointerX > -500) {
+      smoothPX += (pointerX - smoothPX) * 0.14;
+      smoothPY += (pointerY - smoothPY) * 0.14;
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const waveX = Math.cos(t + p.phase) * 4;
+      const waveY = Math.sin(t * 1.15 + p.phase) * 4;
+      let tx = p.ox + waveX;
+      let ty = p.oy + waveY;
+
+      const dx = p.ox - smoothPX;
+      const dy = p.oy - smoothPY;
+      const dist = Math.hypot(dx, dy);
+      let heat = 0;
+
+      if (dist < 170 && smoothPX > -500) {
+        const force = (1 - dist / 170) * 34;
+        const angle = Math.atan2(dy, dx);
+        tx += Math.cos(angle) * force;
+        ty += Math.sin(angle) * force;
+        heat = 1 - dist / 170;
+      }
+
+      for (let s = 0; s < shockwaves.length; s++) {
+        const sw = shockwaves[s];
+        const sdx = p.ox - sw.x;
+        const sdy = p.oy - sw.y;
+        const sdist = Math.hypot(sdx, sdy);
+        const band = Math.abs(sdist - sw.r);
+        if (band < 42) {
+          const push = (1 - band / 42) * 28 * sw.alpha;
+          const ang = Math.atan2(sdy, sdx);
+          tx += Math.cos(ang) * push;
+          ty += Math.sin(ang) * push;
+          heat = Math.max(heat, (1 - band / 42) * sw.alpha);
+        }
+      }
+
+      p.vx = (p.vx + (tx - p.x) * 0.16) * 0.76;
+      p.vy = (p.vy + (ty - p.y) * 0.16) * 0.76;
+      p.x += p.vx;
+      p.y += p.vy;
+
+      const angle = Math.atan2(p.vy + waveY * 0.1, p.vx + 10);
+      const len = 5 + heat * 11;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(angle);
+      ctx.strokeStyle = heat > 0.45
+        ? `rgba(216, 255, 61, ${(0.24 + heat * 0.65).toFixed(2)})`
+        : heat > 0.12
+          ? `rgba(255, 61, 31, ${(0.18 + heat * 0.55).toFixed(2)})`
+          : "rgba(244, 241, 234, 0.11)";
+      ctx.lineWidth = heat > 0.35 ? 1.8 : 1;
+      ctx.beginPath();
+      ctx.moveTo(-len * 0.5, 0);
+      ctx.lineTo(len * 0.5, 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const sw = shockwaves[i];
+      sw.r += 11;
+      sw.alpha *= 0.92;
+      ctx.beginPath();
+      ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+      ctx.strokeStyle = sw.color === "#D8FF3D"
+        ? `rgba(216, 255, 61, ${sw.alpha.toFixed(2)})`
+        : `rgba(255, 61, 31, ${sw.alpha.toFixed(2)})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      if (sw.alpha < 0.03 || sw.r > sw.maxR) shockwaves.splice(i, 1);
+    }
+
+    if (!prefersReducedMotion && !document.hidden) {
+      canvasRaf = requestAnimationFrame(drawCanvas);
+    }
+  }
+
+  if (canvas && ctx) {
+    initCanvas();
+    if (prefersReducedMotion) {
+      drawCanvas(0);
+    } else {
+      canvasRaf = requestAnimationFrame(drawCanvas);
+    }
+    window.addEventListener("resize", () => {
+      initCanvas();
+      if (prefersReducedMotion) drawCanvas(0);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(canvasRaf);
+      } else if (!prefersReducedMotion) {
+        canvasRaf = requestAnimationFrame(drawCanvas);
+      }
+    });
+  }
+
+  // 2. Live HUD Coordinates, Scroll Rail & Scroll-Skewed Ribbons
+  const hudCoords = document.getElementById("hudCoords");
+  const scrollRailFill = document.getElementById("scrollRailFill");
+  const siteHeader = document.getElementById("siteHeader");
+  const tickerHot = document.getElementById("tickerHot");
+  const tickerDark = document.getElementById("tickerDark");
+  let lastScrollY = window.scrollY;
+  let scrollVel = 0;
+  let scrollTicking = false;
+
+  if (finePointer) {
+    window.addEventListener("pointermove", (e) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      if (hudCoords) {
+        const sx = String(Math.round(e.clientX)).padStart(4, "0");
+        const sy = String(Math.round(e.clientY)).padStart(4, "0");
+        hudCoords.textContent = `X:${sx} Y:${sy}`;
+      }
+    }, { passive: true });
+  }
+
+  window.addEventListener("pointerdown", (e) => {
+    spawnShockwave(e.clientX, e.clientY, "#FF3D1F");
+  }, { passive: true });
+
+  function updateScrollEffects() {
+    scrollTicking = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    if (scrollRailFill) scrollRailFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    if (siteHeader) siteHeader.classList.toggle("is-scrolled", window.scrollY > 40);
+
+    const delta = window.scrollY - lastScrollY;
+    lastScrollY = window.scrollY;
+    scrollVel = Math.max(-10, Math.min(10, delta * 0.22));
+    if (!prefersReducedMotion) {
+      if (tickerHot) tickerHot.style.transform = `skewX(${(-scrollVel * 0.65).toFixed(2)}deg)`;
+      if (tickerDark) tickerDark.style.transform = `skewX(${(scrollVel * 0.65).toFixed(2)}deg)`;
+    }
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollEffects);
+    }
+  }, { passive: true });
+  updateScrollEffects();
+
+  // 3. Mobile Drawer Navigation
   const navToggle = document.getElementById("navToggle");
   const mobileDrawer = document.getElementById("mobileDrawer");
+  function closeDrawer() {
+    if (!navToggle || !mobileDrawer) return;
+    navToggle.setAttribute("aria-expanded", "false");
+    mobileDrawer.hidden = true;
+  }
   if (navToggle && mobileDrawer) {
     navToggle.addEventListener("click", () => {
       const open = navToggle.getAttribute("aria-expanded") === "true";
       navToggle.setAttribute("aria-expanded", String(!open));
       mobileDrawer.hidden = open;
     });
-    mobileDrawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navToggle.setAttribute("aria-expanded", "false");
-        mobileDrawer.hidden = true;
+    mobileDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeDrawer));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 820) closeDrawer();
+    });
+  }
+
+  // 4. Kinetic Character Scramble Decoder
+  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*+";
+  function scrambleElement(el) {
+    if (!el || prefersReducedMotion) return;
+    const target = el.dataset.scramble || el.textContent;
+    let frame = 0;
+    const total = Math.max(18, target.length * 2);
+    clearInterval(el._scrambleTimer);
+    el._scrambleTimer = setInterval(() => {
+      frame += 1;
+      const locked = Math.floor((frame / total) * target.length);
+      let out = "";
+      for (let i = 0; i < target.length; i++) {
+        if (target[i] === " " || i < locked) {
+          out += target[i];
+        } else {
+          out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        }
+      }
+      el.textContent = out;
+      if (frame >= total) {
+        el.textContent = target;
+        clearInterval(el._scrambleTimer);
+      }
+    }, 28);
+  }
+
+  document.querySelectorAll("[data-scramble]").forEach((el, idx) => {
+    if (!prefersReducedMotion) {
+      setTimeout(() => scrambleElement(el), 180 + idx * 140);
+      el.addEventListener("mouseenter", () => scrambleElement(el));
+    }
+  });
+
+  // 5. Magnetic Pull on Primary Controls
+  if (finePointer && !prefersReducedMotion) {
+    document.querySelectorAll(".magnet-target").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "translate3d(0, 0, 0)";
       });
     });
   }
 
-  // 2. Hero Cartoon Director Stage + Cel Animation Canvas
-  const SCENES = [
+  // 6. Hero Metric Count-Up Odometer
+  function runCountUp(el) {
+    const goal = Number(el.dataset.count);
+    if (!Number.isFinite(goal) || prefersReducedMotion) return;
+    const dur = 1100;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = String(Math.round(goal * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll("[data-count]").forEach(runCountUp);
+
+  // 7. Orbital Director Yuki 3D Stage & Live Act Switcher
+  const ACTS = [
     {
-      take: "SCENE 01 / TAKE 01",
-      stack: "unslop-anything + impeccable",
-      quote: "Zero purple gradients. Run detect.js locally and verify every viewport before shipping."
+      take: "ACT 01 // VIDEO STUDIO",
+      stack: "claude-video-effects + motlab + remotion",
+      quote: "Mandatory interactive Style Picker fires before every video render, auto-connecting 56 face-tracked behind-head FX + WebCodecs canvas scenes."
     },
     {
-      take: "SCENE 02 / TAKE 04",
-      stack: "anidoodle + motion-design + cinetic",
-      quote: "Squash-and-stretch arcs, ease-out-back overshoots, and pointer-tracked cel layers at 60fps."
+      take: "ACT 02 // VISION & DESKTOP OS",
+      stack: "playwright + desktop-commander + OmniParser",
+      quote: "Runs Observe -> Parse -> Act -> Verify across browser DOM, Windows desktop processes, and CPU/ONNX coordinate parsing with 14 local repos."
     },
     {
-      take: "SCENE 03 / TAKE 07",
-      stack: "vibe-security-docs + strict CSP",
-      quote: "4 pre-launch security documents audited, zero innerHTML injections, zero leaked API keys."
+      take: "ACT 03 // ANTI-SLOP UI FORGE",
+      stack: "unslop-anything + impeccable + motionsites",
+      quote: "Audits 33 UI anti-slop patterns locally, enforces strict CSP & XSS-safe DOM rendering, and ships real 60fps kinetic choreography."
     },
     {
-      take: "SCENE 04 / TAKE 10",
-      stack: "install.sh + doctor.py",
-      quote: "One /evidskill call syncs 30 skills incrementally, merges Vision/Desktop MCPs, enforces Video Style Picker, and runs auto-audit."
+      take: "ACT 04 // INCREMENTAL SYNC",
+      stack: "sync-update.py + doctor.py + AGENTS.md",
+      quote: "SHA-256 hash tracking skips healthy unchanged packages, merges MCP servers without losing secrets, and runs automatic post-install audit."
     }
   ];
 
-  const directorStage = document.getElementById("directorStage");
+  const orbitalStage = document.getElementById("orbitalStage");
   const mascotTrigger = document.getElementById("mascotTrigger");
-  const directorCueBtn = document.getElementById("directorCueBtn");
+  const overdriveBtn = document.getElementById("overdriveBtn");
   const slateTake = document.getElementById("slateTake");
   const slateStack = document.getElementById("slateStack");
   const slateQuote = document.getElementById("slateQuote");
-  const sceneButtons = Array.from(document.querySelectorAll(".scene-btn"));
-  let activeScene = 0;
+  const actTabs = Array.from(document.querySelectorAll(".act-tab"));
+  let activeAct = 0;
 
-  function triggerMascotBounce() {
-    if (!mascotTrigger || prefersReducedMotion) return;
-    mascotTrigger.classList.remove("is-cued");
-    void mascotTrigger.offsetWidth;
-    mascotTrigger.classList.add("is-cued");
+  function triggerDirectorSlam() {
+    if (mascotTrigger && !prefersReducedMotion) {
+      mascotTrigger.classList.remove("is-cued");
+      void mascotTrigger.offsetWidth;
+      mascotTrigger.classList.add("is-cued");
+    }
+    if (orbitalStage) {
+      const r = orbitalStage.getBoundingClientRect();
+      spawnShockwave(r.left + r.width * 0.5, r.top + r.height * 0.42, "#D8FF3D");
+    }
   }
 
-  function selectScene(index) {
-    activeScene = index % SCENES.length;
-    const item = SCENES[activeScene];
+  function selectAct(idx) {
+    activeAct = idx % ACTS.length;
+    const item = ACTS[activeAct];
     if (slateTake) slateTake.textContent = item.take;
     if (slateStack) slateStack.textContent = item.stack;
     if (slateQuote) slateQuote.textContent = item.quote;
-    sceneButtons.forEach((btn, i) => {
-      const selected = i === activeScene;
-      btn.classList.toggle("is-active", selected);
-      btn.setAttribute("aria-selected", String(selected));
+    actTabs.forEach((btn, i) => {
+      const on = i === activeAct;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", String(on));
     });
-    triggerMascotBounce();
+    triggerDirectorSlam();
   }
 
-  sceneButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      selectScene(Number(btn.dataset.scene || 0));
-    });
+  actTabs.forEach((btn) => {
+    btn.addEventListener("click", () => selectAct(Number(btn.dataset.scene || 0)));
   });
 
   if (mascotTrigger) {
-    mascotTrigger.addEventListener("click", () => {
-      selectScene((activeScene + 1) % SCENES.length);
+    mascotTrigger.addEventListener("click", () => selectAct(activeAct + 1));
+  }
+
+  if (overdriveBtn) {
+    overdriveBtn.addEventListener("click", () => {
+      selectAct(activeAct + 1);
+      spawnShockwave(window.innerWidth * 0.35, window.innerHeight * 0.4, "#FF3D1F");
+      spawnShockwave(window.innerWidth * 0.65, window.innerHeight * 0.55, "#D8FF3D");
+      document.querySelectorAll("#heroTitle [data-scramble]").forEach(scrambleElement);
     });
   }
 
-  if (directorCueBtn) {
-    directorCueBtn.addEventListener("click", () => {
-      selectScene((activeScene + 1) % SCENES.length);
-    });
-  }
-
-  // Smooth pointer parallax on Hero Director Stage
-  if (directorStage && !prefersReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    let targetX = 0;
-    let targetY = 0;
-    let curX = 0;
-    let curY = 0;
-    let rafId = 0;
-
-    const tickParallax = () => {
-      curX += (targetX - curX) * 0.12;
-      curY += (targetY - curY) * 0.12;
-      directorStage.style.setProperty("--px", curX.toFixed(3));
-      directorStage.style.setProperty("--py", curY.toFixed(3));
-      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
-        rafId = requestAnimationFrame(tickParallax);
+  if (orbitalStage && finePointer && !prefersReducedMotion) {
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    let raf = 0;
+    const loop = () => {
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      orbitalStage.style.setProperty("--px", cx.toFixed(4));
+      orbitalStage.style.setProperty("--py", cy.toFixed(4));
+      if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) {
+        raf = requestAnimationFrame(loop);
       } else {
-        rafId = 0;
+        raf = 0;
       }
     };
-
-    directorStage.addEventListener("pointermove", (e) => {
-      const rect = directorStage.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      if (!rafId) rafId = requestAnimationFrame(tickParallax);
-    }, { passive: true });
-
-    directorStage.addEventListener("pointerleave", () => {
-      targetX = 0;
-      targetY = 0;
-      if (!rafId) rafId = requestAnimationFrame(tickParallax);
-    }, { passive: true });
+    orbitalStage.addEventListener("pointermove", (e) => {
+      const r = orbitalStage.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    orbitalStage.addEventListener("pointerleave", () => {
+      tx = 0;
+      ty = 0;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
   }
 
-  // Cel Animation Canvas Sparks & Keyframe Arcs
-  const celCanvas = document.getElementById("celCanvas");
-  if (celCanvas && !prefersReducedMotion) {
-    const ctx = celCanvas.getContext("2d");
-    const sparks = Array.from({ length: 14 }, (_, i) => ({
-      angle: (i / 14) * Math.PI * 2,
-      radius: 90 + (i % 4) * 32,
-      speed: 0.006 + (i % 3) * 0.003,
-      size: 2.5 + (i % 3) * 1.4
-    }));
-    let width = 0;
-    let height = 0;
-    let visible = true;
-
-    const resizeCanvas = () => {
-      const rect = celCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      celCanvas.width = Math.max(1, Math.floor(width * dpr));
-      celCanvas.height = Math.max(1, Math.floor(height * dpr));
-      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-      });
-      io.observe(celCanvas);
-    }
-
-    const drawCelFrame = () => {
-      if (ctx && visible && width > 0 && height > 0) {
-        ctx.clearRect(0, 0, width, height);
-        const cx = width * 0.54;
-        const cy = height * 0.42;
-
-        // Subtle hand-drawn registration arc
-        ctx.beginPath();
-        ctx.strokeStyle = "rgba(199, 59, 22, 0.24)";
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([6, 8]);
-        ctx.arc(cx, cy, Math.min(width, height) * 0.31, 0.2, Math.PI * 1.45);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Orbiting cel keyframes
-        sparks.forEach((s, idx) => {
-          s.angle += s.speed;
-          const x = cx + Math.cos(s.angle) * s.radius * 1.15;
-          const y = cy + Math.sin(s.angle) * s.radius * 0.72;
-          ctx.fillStyle = idx % 3 === 0 ? "#C73B16" : "rgba(17, 19, 28, 0.24)";
-          ctx.beginPath();
-          if (idx % 4 === 0) {
-            // 4-point cartoon star spark
-            ctx.moveTo(x, y - s.size * 1.8);
-            ctx.lineTo(x + s.size * 0.6, y - s.size * 0.6);
-            ctx.lineTo(x + s.size * 1.8, y);
-            ctx.lineTo(x + s.size * 0.6, y + s.size * 0.6);
-            ctx.lineTo(x, y + s.size * 1.8);
-            ctx.lineTo(x - s.size * 0.6, y + s.size * 0.6);
-            ctx.lineTo(x - s.size * 1.8, y);
-            ctx.lineTo(x - s.size * 0.6, y - s.size * 0.6);
-            ctx.closePath();
-          } else {
-            ctx.arc(x, y, s.size, 0, Math.PI * 2);
-          }
-          ctx.fill();
-        });
-      }
-      requestAnimationFrame(drawCelFrame);
-    };
-    requestAnimationFrame(drawCelFrame);
-  }
-
-  // 3. Companion Buddy Physics Workshop
-  const ARCHETYPES = {
-    playful: { bezier: [0.22, 1.24, 0.36, 1], label: "cubic-bezier(0.22, 1.24, 0.36, 1)" },
-    premium: { bezier: [0.22, 1, 0.36, 1], label: "cubic-bezier(0.22, 1, 0.36, 1)" },
-    energetic: { bezier: [0.16, 1, 0.3, 1], label: "cubic-bezier(0.16, 1, 0.3, 1)" }
+  // 8. Interactive Command Reactor Tabs
+  const deckTabs = Array.from(document.querySelectorAll(".deck-tab"));
+  const reactorPanels = {
+    vision: document.getElementById("panel-vision"),
+    video: document.getElementById("panel-video"),
+    physics: document.getElementById("panel-physics"),
+    sync: document.getElementById("panel-sync")
   };
 
-  let currentArch = "playful";
-  let currentDur = 580;
-  let buddyOnRight = false;
+  deckTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const mode = tab.dataset.mode;
+      deckTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      Object.entries(reactorPanels).forEach(([key, panel]) => {
+        if (!panel) return;
+        const show = key === mode;
+        panel.hidden = !show;
+        panel.classList.toggle("is-active", show);
+      });
+    });
+  });
 
-  const buddyArena = document.getElementById("buddyArena");
-  const buddyActor = document.getElementById("buddyActor");
-  const buddyShadow = document.getElementById("buddyShadow");
-  const curveBadge = document.getElementById("curveBadge");
-  const durBadge = document.getElementById("durBadge");
-  const durationSlider = document.getElementById("durationSlider");
-  const durationReadout = document.getElementById("durationReadout");
-  const jumpTriggerBtn = document.getElementById("jumpTriggerBtn");
-  const archButtons = Array.from(document.querySelectorAll(".arch-btn"));
-  const curvePath = document.getElementById("curvePath");
-  const handleLine1 = document.getElementById("handleLine1");
-  const handleLine2 = document.getElementById("handleLine2");
-  const handleDot1 = document.getElementById("handleDot1");
-  const handleDot2 = document.getElementById("handleDot2");
+  // 8a. Vision OmniParser Sandbox Interaction
+  const visionSandbox = document.getElementById("visionSandbox");
+  const visionCrosshair = document.getElementById("visionCrosshair");
+  const visionReadout = document.getElementById("visionReadout");
+  const visionCycleBadge = document.getElementById("visionCycleBadge");
+  const visionNodes = Array.from(document.querySelectorAll(".vision-node"));
 
-  function updateCurveDiagram() {
-    const [x1, y1, x2, y2] = ARCHETYPES[currentArch].bezier;
-    const sx = (v) => 10 + v * 100;
-    const sy = (v) => 110 - v * 100;
-    const p1x = sx(x1).toFixed(1);
-    const p1y = sy(y1).toFixed(1);
-    const p2x = sx(x2).toFixed(1);
-    const p2y = sy(y2).toFixed(1);
-
-    if (curvePath) curvePath.setAttribute("d", `M 10 110 C ${p1x} ${p1y}, ${p2x} ${p2y}, 110 10`);
-    if (handleLine1) {
-      handleLine1.setAttribute("x2", p1x);
-      handleLine1.setAttribute("y2", p1y);
-    }
-    if (handleLine2) {
-      handleLine2.setAttribute("x2", p2x);
-      handleLine2.setAttribute("y2", p2y);
-    }
-    if (handleDot1) {
-      handleDot1.setAttribute("cx", p1x);
-      handleDot1.setAttribute("cy", p1y);
-    }
-    if (handleDot2) {
-      handleDot2.setAttribute("cx", p2x);
-      handleDot2.setAttribute("cy", p2y);
-    }
-    if (curveBadge) curveBadge.textContent = ARCHETYPES[currentArch].label;
-    if (durBadge) durBadge.textContent = `${currentDur} ms`;
-    if (durationReadout) durationReadout.textContent = `${currentDur} ms`;
+  if (visionSandbox && visionCrosshair) {
+    visionSandbox.addEventListener("pointermove", (e) => {
+      const r = visionSandbox.getBoundingClientRect();
+      const x = Math.round(e.clientX - r.left);
+      const y = Math.round(e.clientY - r.top);
+      visionSandbox.classList.add("is-tracking");
+      visionCrosshair.style.left = `${x}px`;
+      visionCrosshair.style.top = `${y}px`;
+      if (visionReadout && !visionSandbox.dataset.locked) {
+        visionReadout.textContent = `[OBSERVE] cursor=[${x}, ${y}] -> OmniParser CPU/ONNX ready to lock bounding box`;
+      }
+    });
+    visionSandbox.addEventListener("pointerleave", () => {
+      visionSandbox.classList.remove("is-tracking");
+      delete visionSandbox.dataset.locked;
+    });
   }
 
-  function runBuddyHop() {
-    if (!buddyActor || !buddyArena) return;
-    buddyOnRight = !buddyOnRight;
-    const maxShift = Math.max(80, buddyArena.clientWidth - 210);
-    const targetX = buddyOnRight ? maxShift : 0;
+  visionNodes.forEach((node) => {
+    node.addEventListener("click", () => {
+      visionNodes.forEach((n) => n.classList.remove("is-locked"));
+      node.classList.add("is-locked");
+      const r = node.getBoundingClientRect();
+      const pr = visionSandbox.getBoundingClientRect();
+      const cx = Math.round(r.left - pr.left + r.width / 2);
+      const cy = Math.round(r.top - pr.top + r.height / 2);
+      if (visionSandbox) visionSandbox.dataset.locked = "1";
+      if (visionCycleBadge) visionCycleBadge.textContent = "ACT -> VERIFY PASS";
+      if (visionReadout) {
+        visionReadout.textContent = `[LOCKED bbox center=(${cx}, ${cy})] -> ${node.dataset.label} -> screenshot verified OK`;
+      }
+    });
+  });
 
-    if (prefersReducedMotion) {
-      buddyActor.style.transform = `translate3d(${targetX}px, 0, 0)`;
-      if (buddyShadow) buddyShadow.style.transform = `translate3d(${targetX}px, 0, 0)`;
-      return;
+  // 8b. Interactive Video Style Picker Demo
+  const pickerOptions = Array.from(document.querySelectorAll(".picker-option"));
+  const pickerOutput = document.getElementById("pickerOutput");
+  pickerOptions.forEach((opt) => {
+    opt.addEventListener("click", () => {
+      pickerOptions.forEach((o) => o.classList.remove("is-picked"));
+      opt.classList.add("is-picked");
+      if (pickerOutput) {
+        pickerOutput.replaceChildren();
+        const strong = document.createElement("strong");
+        strong.textContent = `Active Chain (${opt.dataset.preset}): `;
+        pickerOutput.append(strong, document.createTextNode(opt.dataset.chain || ""));
+      }
+    });
+  });
+
+  // 8c. Spring Physics Lab (Buddy Robot Launchpad)
+  const CURVES = {
+    brutal: { pts: [0.22, 1.32, 0.36, 1], label: "cubic-bezier(0.22, 1.32, 0.36, 1)" },
+    expo: { pts: [0.16, 1, 0.3, 1], label: "cubic-bezier(0.16, 1, 0.3, 1)" },
+    elastic: { pts: [0.34, 1.56, 0.64, 1], label: "cubic-bezier(0.34, 1.56, 0.64, 1)" }
+  };
+  const curveBtns = Array.from(document.querySelectorAll(".curve-btn"));
+  const curvePath = document.getElementById("curvePath");
+  const curveDot = document.getElementById("curveDot");
+  const curveBadge = document.getElementById("curveBadge");
+  const durationSlider = document.getElementById("durationSlider");
+  const durVal = document.getElementById("durVal");
+  const buddyActor = document.getElementById("buddyActor");
+  const jumpTriggerBtn = document.getElementById("jumpTriggerBtn");
+  let activeCurve = "brutal";
+  let activeDur = 520;
+
+  function renderCurveSvg() {
+    const c = CURVES[activeCurve];
+    if (!c) return;
+    if (curveBadge) curveBadge.textContent = c.label;
+    if (durVal) durVal.textContent = `${activeDur}ms`;
+    if (curvePath) {
+      const [x1, y1, x2, y2] = c.pts;
+      const px1 = (36 + x1 * 528).toFixed(1);
+      const py1 = (184 - y1 * 148).toFixed(1);
+      const px2 = (36 + x2 * 528).toFixed(1);
+      const py2 = (184 - y2 * 148).toFixed(1);
+      curvePath.setAttribute("d", `M36 184 C ${px1} ${py1}, ${px2} ${py2}, 564 36`);
     }
+  }
 
-    const ease = ARCHETYPES[currentArch].label;
-    const startX = buddyOnRight ? 0 : maxShift;
-
+  function fireBuddyJump() {
+    if (!buddyActor || prefersReducedMotion) return;
+    const c = CURVES[activeCurve];
     buddyActor.animate(
       [
-        { transform: `translate3d(${startX}px, 0, 0) scale(1, 1)` },
-        { transform: `translate3d(${startX}px, 6px, 0) scale(1.12, 0.86)`, offset: 0.14 },
-        { transform: `translate3d(${(startX + targetX) * 0.5}px, -110px, 0) scale(0.92, 1.09) rotate(${buddyOnRight ? 7 : -7}deg)`, offset: 0.52 },
-        { transform: `translate3d(${targetX}px, 5px, 0) scale(1.1, 0.88)`, offset: 0.85 },
-        { transform: `translate3d(${targetX}px, 0, 0) scale(1, 1)` }
+        { transform: "translate3d(0, 0, 0) scale3d(1, 1, 1)" },
+        { transform: "translate3d(0, 10px, 0) scale3d(1.16, 0.82, 1)", offset: 0.2 },
+        { transform: "translate3d(0, -82px, 0) scale3d(0.9, 1.12, 1) rotate(-6deg)", offset: 0.56 },
+        { transform: "translate3d(0, 5px, 0) scale3d(1.06, 0.94, 1)", offset: 0.84 },
+        { transform: "translate3d(0, 0, 0) scale3d(1, 1, 1)" }
       ],
-      {
-        duration: currentDur,
-        easing: ease,
-        fill: "forwards"
-      }
+      { duration: activeDur, easing: c.label }
     );
-
-    if (buddyShadow) {
-      buddyShadow.animate(
-        [
-          { transform: `translate3d(${startX}px, 0, 0) scaleX(1)`, opacity: 0.9 },
-          { transform: `translate3d(${(startX + targetX) * 0.5}px, 0, 0) scaleX(0.65)`, opacity: 0.45, offset: 0.52 },
-          { transform: `translate3d(${targetX}px, 0, 0) scaleX(1)`, opacity: 0.9 }
-        ],
-        {
-          duration: currentDur,
-          easing: ease,
-          fill: "forwards"
-        }
-      );
+    if (curveDot && curvePath) {
+      const totalLen = curvePath.getTotalLength();
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / activeDur);
+        const pt = curvePath.getPointAtLength(totalLen * p);
+        curveDot.setAttribute("cx", pt.x.toFixed(1));
+        curveDot.setAttribute("cy", pt.y.toFixed(1));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     }
   }
 
-  archButtons.forEach((btn) => {
+  curveBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      currentArch = btn.dataset.arch || "playful";
-      archButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-selected", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      updateCurveDiagram();
-      runBuddyHop();
+      activeCurve = btn.dataset.curve || "brutal";
+      curveBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderCurveSvg();
+      fireBuddyJump();
     });
   });
 
   if (durationSlider) {
     durationSlider.addEventListener("input", () => {
-      currentDur = Number(durationSlider.value);
-      updateCurveDiagram();
+      activeDur = Number(durationSlider.value);
+      renderCurveSvg();
+    });
+  }
+  if (jumpTriggerBtn) jumpTriggerBtn.addEventListener("click", fireBuddyJump);
+  if (buddyActor) buddyActor.addEventListener("click", fireBuddyJump);
+  renderCurveSvg();
+
+  // 8d. Incremental Sync Log Replay
+  const replayAuditBtn = document.getElementById("replayAuditBtn");
+  const syncLog = document.getElementById("syncLog");
+  if (replayAuditBtn && syncLog) {
+    replayAuditBtn.addEventListener("click", () => {
+      const rows = Array.from(syncLog.querySelectorAll(".log-row"));
+      rows.forEach((row, i) => {
+        row.classList.remove("is-flash");
+        setTimeout(() => {
+          row.classList.add("is-flash");
+          setTimeout(() => row.classList.remove("is-flash"), 420);
+        }, i * 130);
+      });
     });
   }
 
-  if (jumpTriggerBtn) jumpTriggerBtn.addEventListener("click", runBuddyHop);
-  if (buddyActor) buddyActor.addEventListener("click", runBuddyHop);
-  updateCurveDiagram();
-
-  // 4. Cross-Platform Installer Tabs & Clipboard
+  // 9. Cross-Platform & AI Agent Auto-Setup Terminal Switcher
   const INSTALL_SNIPPETS = {
+    agent: {
+      base: "Clone https://github.com/Eugenewijaya/evid-skill, read AGENTS.md, run automatic setup for my OS (scripts/install.sh or scripts/install.ps1), merge MCP servers into ~/.gemini/antigravity/mcp_config.json without overwriting existing servers, and run scripts/doctor.py --audit-installed.",
+      vision: "Clone https://github.com/Eugenewijaya/evid-skill, read AGENTS.md, run automatic setup WITH Vision & Desktop Control (python3 scripts/sync-update.py --with-vision), merge playwright + desktop-commander + mcp-playwright-extra into ~/.gemini/antigravity/mcp_config.json safely, and run scripts/doctor.py --audit-installed.",
+      note: "Paste directly into Google Antigravity, Claude Code, Codex, or Cursor for zero-shot setup."
+    },
     unix: {
-      cmd: "git clone https://github.com/Eugenewijaya/evid-skill.git && bash evid-skill/scripts/install.sh",
-      note: "Smart incremental sync: skips healthy unchanged modules, installs/updates only diffs, merges MCPs non-destructively, and runs auto-audit."
+      base: "git clone https://github.com/Eugenewijaya/evid-skill.git ~/evid-skill && bash ~/evid-skill/scripts/install.sh",
+      vision: "git clone https://github.com/Eugenewijaya/evid-skill.git ~/evid-skill && bash ~/evid-skill/scripts/install.sh --with-vision",
+      note: "Installs 30 skills + /evidskill commands + non-destructive MCP merge + auto-audit."
     },
     win: {
-      cmd: "git clone https://github.com/Eugenewijaya/evid-skill.git; .\\evid-skill\\scripts\\install.ps1",
-      note: "PowerShell 5.1/7+ compatible. Copies skills, 7 MCP profiles, and 4 security doc templates automatically."
+      base: "git clone https://github.com/Eugenewijaya/evid-skill.git \"$HOME\\evid-skill\"; & \"$HOME\\evid-skill\\scripts\\install.ps1\"",
+      vision: "git clone https://github.com/Eugenewijaya/evid-skill.git \"$HOME\\evid-skill\"; & \"$HOME\\evid-skill\\scripts\\install.ps1\" -WithVision",
+      note: "Windows PowerShell 5.1/7+ compatible. Sets up vision-control or C:\\ai-vision-tools when -WithVision is enabled."
     },
-    doctor: {
-      cmd: "python3 evid-skill/scripts/doctor.py && node evid-skill/skills/unslop-anything/scripts/detect.js evid-skill/docs --platform web",
-      note: "Deterministic verification: checks 118-repo catalog deduplication, valid frontmatter, valid MCP JSON & 33 UI slop rules."
+    update: {
+      base: "cd ~/evid-skill && git pull --ff-only && python3 scripts/sync-update.py",
+      vision: "cd ~/evid-skill && git pull --ff-only && python3 scripts/sync-update.py --with-vision",
+      note: "SHA-256 incremental sync: skips all healthy unchanged packages, updates only new/modified modules + auto-audits."
     }
   };
 
@@ -349,27 +607,46 @@
   const installCodeBlock = document.getElementById("installCodeBlock");
   const installStatus = document.getElementById("installStatus");
   const copyInstallBtn = document.getElementById("copyInstallBtn");
-  let activeOs = "unix";
+  const visionFlagBtn = document.getElementById("visionFlagBtn");
+  let activeOs = "agent";
+  let includeVision = false;
+
+  function renderInstallSnippet() {
+    const spec = INSTALL_SNIPPETS[activeOs];
+    if (!spec) return;
+    if (installCodeBlock) installCodeBlock.textContent = includeVision ? spec.vision : spec.base;
+    if (installStatus) installStatus.textContent = spec.note;
+  }
 
   osTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      activeOs = tab.dataset.os || "unix";
+      activeOs = tab.dataset.os || "agent";
       osTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", String(active));
+        const on = t === tab;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", String(on));
       });
-      if (installCodeBlock) installCodeBlock.textContent = INSTALL_SNIPPETS[activeOs].cmd;
-      if (installStatus) installStatus.textContent = INSTALL_SNIPPETS[activeOs].note;
+      renderInstallSnippet();
     });
   });
 
+  if (visionFlagBtn) {
+    visionFlagBtn.addEventListener("click", () => {
+      includeVision = !includeVision;
+      visionFlagBtn.setAttribute("aria-pressed", String(includeVision));
+      visionFlagBtn.textContent = includeVision ? "✓ --with-vision enabled" : "+ Add --with-vision";
+      renderInstallSnippet();
+    });
+  }
+
   if (copyInstallBtn) {
-    copyInstallBtn.addEventListener("click", async () => {
-      const text = INSTALL_SNIPPETS[activeOs].cmd;
+    copyInstallBtn.addEventListener("click", async (e) => {
+      const text = installCodeBlock ? installCodeBlock.textContent : "";
       try {
         await navigator.clipboard.writeText(text);
-        copyInstallBtn.textContent = "Copied";
+        copyInstallBtn.textContent = "Copied ✓";
+        const r = copyInstallBtn.getBoundingClientRect();
+        spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, "#D8FF3D");
         setTimeout(() => {
           copyInstallBtn.textContent = "Copy";
         }, 1600);
@@ -378,9 +655,27 @@
       }
     });
   }
+  renderInstallSnippet();
 
-  // 5. Master 118-Repository Explorer (XSS-safe DOM rendering)
+  // 10. Scroll Reveal Observer
+  const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-in"));
+  }
+
+  // 11. Master 118-Repository Live Explorer (XSS-safe DOM creation)
   const repoSearch = document.getElementById("repoSearch");
+  const sortReposBtn = document.getElementById("sortReposBtn");
   const pillarBar = document.getElementById("pillarBar");
   const repoList = document.getElementById("repoList");
   const catalogCount = document.getElementById("catalogCount");
@@ -391,13 +686,11 @@
 
   let allRepos = [];
   let selectedPillar = "All";
+  let sortByStars = false;
   let showAll = false;
 
   function safeGitHubUrl(raw) {
-    if (typeof raw === "string" && raw.startsWith("https://github.com/")) {
-      return raw;
-    }
-    return "#";
+    return typeof raw === "string" && raw.startsWith("https://github.com/") ? raw : "#";
   }
 
   function formatStars(n) {
@@ -410,50 +703,43 @@
     if (!repoList || !catalogCount) return;
     const query = (repoSearch?.value || "").trim().toLowerCase();
 
-    const filtered = allRepos.filter((r) => {
-      const matchesPillar = selectedPillar === "All" || r.pillar === selectedPillar;
-      if (!matchesPillar) return false;
+    let filtered = allRepos.filter((r) => {
+      if (selectedPillar !== "All" && r.pillar !== selectedPillar) return false;
       if (!query) return true;
       const hay = `${r.full_name} ${r.pillar} ${r.type} ${r.summary || ""} ${r.github_description || ""}`.toLowerCase();
       return hay.includes(query);
     });
 
-    const isFiltered = selectedPillar !== "All" || query.length > 0;
-    if (resetFiltersBtn) resetFiltersBtn.hidden = !isFiltered;
+    if (sortByStars) {
+      filtered = [...filtered].sort((a, b) => Number(b.stars || 0) - Number(a.stars || 0));
+    }
 
-    const visibleLimit = showAll || isFiltered ? filtered.length : 15;
-    const slice = filtered.slice(0, visibleLimit);
+    const hasFilters = selectedPillar !== "All" || query.length > 0 || sortByStars;
+    if (resetFiltersBtn) resetFiltersBtn.hidden = !hasFilters;
+
+    const visible = showAll || query ? filtered : filtered.slice(0, 18);
+    catalogCount.textContent = `Showing ${visible.length} of ${filtered.length} matching repositories (${allRepos.length} total verified)`;
 
     repoList.replaceChildren();
 
-    if (slice.length === 0) {
+    if (filtered.length === 0) {
       if (catalogStatus) {
         catalogStatus.hidden = false;
-        catalogStatus.textContent = "No repositories match your current filter. Try resetting filters or searching another keyword.";
+        catalogStatus.textContent = `No repositories matched "${repoSearch.value}". Clear search or reset pillar filters.`;
       }
-      catalogCount.textContent = `0 of ${allRepos.length} repositories shown`;
       if (toggleAllReposBtn) toggleAllReposBtn.hidden = true;
       return;
     }
 
     if (catalogStatus) catalogStatus.hidden = true;
-    catalogCount.textContent = `Showing ${slice.length} of ${filtered.length} matching repositories (${allRepos.length} total verified)`;
 
-    if (toggleAllReposBtn) {
-      toggleAllReposBtn.hidden = isFiltered || filtered.length <= 15;
-      toggleAllReposBtn.textContent = showAll ? "Collapse to top 15" : `Show all ${filtered.length} repositories`;
-    }
-
-    const fragment = document.createDocumentFragment();
-    slice.forEach((repo) => {
+    const frag = document.createDocumentFragment();
+    visible.forEach((repo) => {
       const li = document.createElement("li");
-      li.className = "repo-row";
+      li.className = "repo-item";
 
-      const main = document.createElement("div");
-      main.className = "repo-main";
-
-      const titleLine = document.createElement("div");
-      titleLine.className = "repo-title-line";
+      const head = document.createElement("div");
+      head.className = "repo-head";
 
       const link = document.createElement("a");
       link.className = "repo-link";
@@ -462,135 +748,129 @@
       link.rel = "noopener noreferrer";
       link.textContent = repo.full_name;
 
-      const pillarLabel = document.createElement("span");
-      pillarLabel.className = "repo-pillar";
-      pillarLabel.textContent = repo.pillar;
+      const stars = document.createElement("span");
+      stars.className = "repo-stars";
+      stars.textContent = formatStars(repo.stars);
 
-      titleLine.append(link, pillarLabel);
+      head.append(link, stars);
 
       const summary = document.createElement("p");
       summary.className = "repo-summary";
-      summary.textContent = repo.summary || repo.github_description || "Verified open-source repository";
+      summary.textContent = repo.summary || repo.github_description || "";
 
-      main.append(titleLine, summary);
+      const foot = document.createElement("div");
+      foot.className = "repo-foot";
 
-      const stats = document.createElement("div");
-      stats.className = "repo-stats";
+      const tags = document.createElement("div");
+      tags.className = "repo-tags";
 
-      const typeBadge = document.createElement("span");
-      typeBadge.className = "repo-type";
-      typeBadge.textContent = repo.type || "Tool";
-
-      const stars = document.createElement("span");
-      stars.textContent = formatStars(repo.stars);
-
-      stats.append(typeBadge, stars);
-
-      const actions = document.createElement("div");
-      actions.className = "repo-actions";
+      [repo.pillar, repo.language || "Multi", repo.license || "OSS"].forEach((txt) => {
+        const tag = document.createElement("span");
+        tag.className = "repo-tag";
+        tag.textContent = txt;
+        tags.append(tag);
+      });
 
       const copyBtn = document.createElement("button");
       copyBtn.type = "button";
-      copyBtn.className = "repo-copy-btn";
-      copyBtn.textContent = "Copy CLI";
+      copyBtn.className = "repo-copy";
+      copyBtn.textContent = "Copy Cmd";
       copyBtn.addEventListener("click", async () => {
-        const cmd = repo.install_command || `git clone ${safeGitHubUrl(repo.url)}.git`;
         try {
-          await navigator.clipboard.writeText(cmd);
-          copyBtn.textContent = "Copied";
-          setTimeout(() => {
-            copyBtn.textContent = "Copy CLI";
-          }, 1400);
+          await navigator.clipboard.writeText(repo.install_command || repo.url);
+          copyBtn.textContent = "Copied ✓";
+          setTimeout(() => { copyBtn.textContent = "Copy Cmd"; }, 1400);
         } catch {
-          copyBtn.textContent = "See Repo";
+          copyBtn.textContent = "Error";
         }
       });
 
-      actions.appendChild(copyBtn);
-      li.append(main, stats, actions);
-      fragment.appendChild(li);
+      foot.append(tags, copyBtn);
+      li.append(head, summary, foot);
+      frag.append(li);
     });
 
-    repoList.appendChild(fragment);
+    repoList.append(frag);
+
+    if (toggleAllReposBtn) {
+      if (!query && filtered.length > 18) {
+        toggleAllReposBtn.hidden = false;
+        toggleAllReposBtn.textContent = showAll ? "Show compact view (18)" : `Show all ${filtered.length} repositories`;
+      } else {
+        toggleAllReposBtn.hidden = true;
+      }
+    }
   }
 
   function renderPillarBar() {
     if (!pillarBar) return;
     const counts = new Map();
-    counts.set("All", allRepos.length);
-    allRepos.forEach((r) => {
-      counts.set(r.pillar, (counts.get(r.pillar) || 0) + 1);
-    });
+    allRepos.forEach((r) => counts.set(r.pillar, (counts.get(r.pillar) || 0) + 1));
+    const pillars = ["All", ...Array.from(counts.keys())];
 
     pillarBar.replaceChildren();
-    counts.forEach((count, name) => {
+    pillars.forEach((pillar) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "pillar-btn" + (selectedPillar === name ? " is-active" : "");
-      btn.textContent = `${name} (${count})`;
+      btn.className = `pillar-btn${pillar === selectedPillar ? " is-active" : ""}`;
+      btn.textContent = pillar === "All" ? `All (${allRepos.length})` : `${pillar} (${counts.get(pillar)})`;
       btn.addEventListener("click", () => {
-        selectedPillar = name;
+        selectedPillar = pillar;
         showAll = false;
-        const url = new URL(window.location.href);
-        if (name === "All") url.searchParams.delete("pillar");
-        else url.searchParams.set("pillar", name);
-        window.history.replaceState(null, "", url);
-        renderPillarBar();
+        pillarBar.querySelectorAll(".pillar-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
         renderCatalog();
       });
-      pillarBar.appendChild(btn);
+      pillarBar.append(btn);
     });
   }
 
-  if (repoSearch) {
-    repoSearch.addEventListener("input", () => {
+  if (repoSearch) repoSearch.addEventListener("input", () => renderCatalog());
+  if (sortReposBtn) {
+    sortReposBtn.addEventListener("click", () => {
+      sortByStars = !sortByStars;
+      sortReposBtn.setAttribute("aria-pressed", String(sortByStars));
+      sortReposBtn.textContent = sortByStars ? "Sort: Most Stars ★" : "Sort: Default";
       renderCatalog();
     });
   }
-
   if (toggleAllReposBtn) {
     toggleAllReposBtn.addEventListener("click", () => {
       showAll = !showAll;
       renderCatalog();
     });
   }
-
   if (resetFiltersBtn) {
     resetFiltersBtn.addEventListener("click", () => {
       selectedPillar = "All";
-      if (repoSearch) repoSearch.value = "";
+      sortByStars = false;
       showAll = false;
-      const url = new URL(window.location.href);
-      url.searchParams.delete("pillar");
-      window.history.replaceState(null, "", url);
+      if (repoSearch) repoSearch.value = "";
+      if (sortReposBtn) {
+        sortReposBtn.setAttribute("aria-pressed", "false");
+        sortReposBtn.textContent = "Sort: Default";
+      }
       renderPillarBar();
       renderCatalog();
     });
   }
 
-  async function loadCatalog() {
-    try {
-      const resp = await fetch("./data/catalog.json");
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
+  fetch("./data/catalog.json")
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((data) => {
       allRepos = Array.isArray(data.repositories) ? data.repositories : [];
-      if (factRepos) factRepos.textContent = String(allRepos.length);
-
-      const urlPillar = new URL(window.location.href).searchParams.get("pillar");
-      if (urlPillar && allRepos.some((r) => r.pillar === urlPillar)) {
-        selectedPillar = urlPillar;
-      }
-
+      if (factRepos && allRepos.length) factRepos.textContent = String(allRepos.length);
       renderPillarBar();
       renderCatalog();
-    } catch (err) {
-      if (catalogCount) catalogCount.textContent = "Unable to load catalog";
+    })
+    .catch(() => {
+      if (catalogCount) catalogCount.textContent = "Catalog unavailable offline.";
       if (catalogStatus) {
         catalogStatus.hidden = false;
-        catalogStatus.textContent = "Could not load catalog/repos-master.json. Serve via HTTP or GitHub Pages to browse all 118 verified repositories.";
+        catalogStatus.textContent = "Serve docs/ via HTTP or GitHub Pages to browse all 118 verified repositories.";
       }
-    }
-  }
-
-  loadCatalog();
+    });
 })();
