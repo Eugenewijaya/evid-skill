@@ -1,9 +1,9 @@
 {
   "name": "evid-skill",
-  "version": "2.0.0",
-  "verified_at": "2026-11-30",
-  "total_repositories": 104,
-  "newly_added_in_v2": 19,
+  "version": "2.1.0",
+  "verified_at": "2026-12-03",
+  "total_repositories": 105,
+  "newly_added_in_v2": 20,
   "cost_policy": "Rp 0 / 100% Free & Open-Source Default (paid MCPs skipped automatically)",
   "repositories": [
     {
@@ -1737,6 +1737,23 @@
       "summary": "Video as code: canvas scenes rendered with WebCodecs in headless Chrome, frame-by-frame review viewer, and 3 agent skills (motlab, motlab-assets, motlab-styles).",
       "github_description": "Video as code: canvas scenes rendered with WebCodecs in headless Chrome, a review viewer, and agent skills that build the video from your references.",
       "install_command": "npm install -g @motlab/cli && npx @motlab/cli setup --skill antigravity"
+    },
+    {
+      "id": 105,
+      "full_name": "Vibha-Ramprakash/claude-video-effects",
+      "url": "https://github.com/Vibha-Ramprakash/claude-video-effects",
+      "pillar": "Video Editing & Motion Graphics",
+      "pillar_slug": "video",
+      "type": "SKILL.md + CLI Engine",
+      "stars": 1327,
+      "language": "Python",
+      "license": "PolyForm-Shield-1.0.0",
+      "default_branch": "main",
+      "pushed_at": "2026-12-03",
+      "from_user_prompt": true,
+      "summary": "56 free face-tracked talking-head video effects + 4 named looks (orbit, spotlight, liquid-glass-graph, glass-widgets, cover-star, backdrop-word, confetti-slam) with behind-head segmentation & word timing; auto-connected via /evidskill with interactive Style Picker.",
+      "github_description": "56 free video effects for Claude Code: drop in a talking-head clip, type /effects orbit. Face tracking, behind-your-head layers. From Hop Studio by @vibha.in.progress",
+      "install_command": "bash ~/.agents/skills/claude-video-effects/scripts/ensure-setup.sh"
     }
   ],
   "total_stars": 4302285

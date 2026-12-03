@@ -38,7 +38,7 @@
     {
       take: "SCENE 04 / TAKE 10",
       stack: "install.sh + doctor.py",
-      quote: "One command deploys 26 skills, 7 free MCP profiles, and runs deterministic verification."
+      quote: "One /evidskill call auto-connects 28 skills, Video Style Picker, 7 free MCP profiles, and runs deterministic verification."
     }
   ];
 
@@ -333,7 +333,7 @@
   const INSTALL_SNIPPETS = {
     unix: {
       cmd: "git clone https://github.com/Eugenewijaya/evid-skill.git && bash evid-skill/scripts/install.sh",
-      note: "Installs 26 skills across .agents, .gemini/antigravity, .claude, .cursor + preserves existing mcp_config.json."
+      note: "Installs 28 skills + /evidskill commands across Antigravity, Claude, Cursor & .agents + auto-connects claude-video-effects."
     },
     win: {
       cmd: "git clone https://github.com/Eugenewijaya/evid-skill.git; .\\evid-skill\\scripts\\install.ps1",
@@ -341,7 +341,7 @@
     },
     doctor: {
       cmd: "python3 evid-skill/scripts/doctor.py && node evid-skill/skills/unslop-anything/scripts/detect.js evid-skill/docs --platform web",
-      note: "Deterministic verification: checks 104-repo catalog deduplication, valid frontmatter, valid MCP JSON & 33 UI slop rules."
+      note: "Deterministic verification: checks 105-repo catalog deduplication, valid frontmatter, valid MCP JSON & 33 UI slop rules."
     }
   };
 
@@ -379,7 +379,7 @@
     });
   }
 
-  // 5. Master 104-Repository Explorer (XSS-safe DOM rendering)
+  // 5. Master 105-Repository Explorer (XSS-safe DOM rendering)
   const repoSearch = document.getElementById("repoSearch");
   const pillarBar = document.getElementById("pillarBar");
   const repoList = document.getElementById("repoList");
@@ -587,7 +587,7 @@
       if (catalogCount) catalogCount.textContent = "Unable to load catalog";
       if (catalogStatus) {
         catalogStatus.hidden = false;
-        catalogStatus.textContent = "Could not load catalog/repos-master.json. Serve via HTTP or GitHub Pages to browse all 104 verified repositories.";
+        catalogStatus.textContent = "Could not load catalog/repos-master.json. Serve via HTTP or GitHub Pages to browse all 105 verified repositories.";
       }
     }
   }

@@ -1,1 +1,6 @@
-{ "command": "/evid-skill", "description": "Trigger the auto-skill orchestrator" }
+{
+  "command": "/evid-skill",
+  "aliasOf": "/evidskill",
+  "skill": "evid-skill",
+  "description": "Alias for /evidskill — trigger the Super-Master auto-connect orchestrator across all 28 bundled skills."
+}

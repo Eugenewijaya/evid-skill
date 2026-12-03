@@ -1,0 +1,8 @@
+{
+  "command": "/evidskill",
+  "aliases": ["/evid-skill"],
+  "skill": "evid-skill",
+  "description": "One-call Super-Master orchestrator: auto-detects context, self-heals & connects local engines (claude-video-effects, motlab, ffmpeg-skill, unslop-anything), triggers interactive Video Style Picker on video tasks, and chains all matching skills end-to-end.",
+  "autoConnect": true,
+  "videoStylePicker": true
+}

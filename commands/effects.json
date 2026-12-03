@@ -1,0 +1,5 @@
+{
+  "command": "/effects",
+  "skill": "claude-video-effects",
+  "description": "Auto-active 56 face-tracked talking-head video effects with mandatory Interactive Style Picker & auto-connect setup."
+}
